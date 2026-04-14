@@ -674,8 +674,45 @@
             <div class="divider-v"></div>
             <div class="stat"><div class="stat-n">1个</div><div class="stat-l">隐藏彩蛋</div></div>
           </div>
-          <button class="cta-main" id="startBtn">开始测试 — 先选你的赛道</button>
+          <button class="cta-main" id="startBtn">开始测试</button>
           <div class="cta-hint">仅供娱乐，禁止用于招聘或绩效评定</div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">测出来的可能是</div>
+          <div class="tag-row">
+            <span class="persona-tag tag-a">指标殉道者</span>
+            <span class="persona-tag tag-b">产品孤儿</span>
+            <span class="persona-tag tag-c">无语守夜人</span>
+            <span class="persona-tag tag-a">季末战神</span>
+            <span class="persona-tag tag-b">合规夹心饼</span>
+            <span class="persona-tag tag-c">需求垃圾桶</span>
+            <span class="persona-tag tag-a">微笑面具人</span>
+            <span class="persona-tag tag-b">存在感幽灵</span>
+            <span class="persona-tag tag-c">技术债收藏家</span>
+            <span class="persona-tag tag-a" style="background: #1A0A08; color: #F09595;">自由预备役 ✦ 隐藏</span>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <div class="section-title" style="color: var(--text-dim);">你可能会在题目里看见自己</div>
+          <div class="quotes">
+            <div class="quote-item teal">月末最后一天，你还差8万存款完成指标，距下班还有2小时……</div>
+            <div class="quote-item purple">你的产品方案已经是第五版了。前台说太复杂，技术说排期三个月，领导说方向要调整……</div>
+            <div class="quote-item">你已经按需求开发了80%，业务突然说「方向调了，前面的先放一放」……</div>
+          </div>
+        </div>
+
+        <div class="footer-bar">
+          <div class="footer-txt">BBTI · 银行牛马格测试 · 仅供娱乐</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="trackSelect" class="screen">
+      <div class="test-wrap card">
+        <div class="topbar">
+          <div class="track-badge">选择你的赛道</div>
         </div>
 
         <div class="section">
@@ -703,32 +740,13 @@
               </div>
             </div>
           </div>
-          <div class="section-title">测出来的可能是</div>
-          <div class="tag-row">
-            <span class="persona-tag tag-a">指标殉道者</span>
-            <span class="persona-tag tag-b">产品孤儿</span>
-            <span class="persona-tag tag-c">无语守夜人</span>
-            <span class="persona-tag tag-a">季末战神</span>
-            <span class="persona-tag tag-b">合规夹心饼</span>
-            <span class="persona-tag tag-c">需求垃圾桶</span>
-            <span class="persona-tag tag-a">微笑面具人</span>
-            <span class="persona-tag tag-b">存在感幽灵</span>
-            <span class="persona-tag tag-c">技术债收藏家</span>
-            <span class="persona-tag tag-a" style="background: #1A0A08; color: #F09595;">自由预备役 ✦ 隐藏</span>
-          </div>
         </div>
 
-        <div class="reveal">
-          <div class="section-title" style="color: var(--text-dim);">你可能会在题目里看见自己</div>
-          <div class="quotes">
-            <div class="quote-item teal">月末最后一天，你还差8万存款完成指标，距下班还有2小时……</div>
-            <div class="quote-item purple">你的产品方案已经是第五版了。前台说太复杂，技术说排期三个月，领导说方向要调整……</div>
-            <div class="quote-item">你已经按需求开发了80%，业务突然说「方向调了，前面的先放一放」……</div>
+        <div class="actions-bottom">
+          <div class="hint">请选择最符合你当前岗位的赛道，不同赛道的题目和人格类型会有所不同。</div>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <button id="backFromTrackBtn" class="btn-secondary">返回首页</button>
           </div>
-        </div>
-
-        <div class="footer-bar">
-          <div class="footer-txt">BBTI · 银行牛马格测试 · 仅供娱乐</div>
         </div>
       </div>
     </section>
@@ -1392,7 +1410,11 @@
     }
 
     document.getElementById('startBtn').addEventListener('click', () => {
-      document.getElementById('trackRow').style.display = 'block';
+      showScreen('trackSelect');
+    });
+
+    document.getElementById('backFromTrackBtn').addEventListener('click', () => {
+      showScreen('intro');
     });
 
     document.querySelectorAll('.track').forEach(card => {
