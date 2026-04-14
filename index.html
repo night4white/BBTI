@@ -3,28 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BBTI 被套牢人格测试</title>
+  <title>BBTI 银行牛马格测试</title>
   <style>
     :root {
-      --bg: #faf8f5;
-      --panel: #ffffff;
-      --text: #2a221e;
-      --muted: #8a7e74;
-      --line: #e8e0d8;
-      --soft: #f8f3ee;
-      --accent: #c47a4a;
-      --accent-strong: #a85d32;
-      --accent-light: #f0ddd0;
-      --shadow: 0 16px 40px rgba(120, 80, 40, 0.08);
-      --radius: 22px;
+      --bg: #0B1629;
+      --bg-secondary: #0F1E35;
+      --bg-tertiary: #060E1A;
+      --text: #FFFFFF;
+      --text-muted: #5B7FA6;
+      --text-dim: #3D5A7A;
+      --accent: #5DCAA5;
+      --accent-strong: #1D9E75;
+      --accent-purple: #AFA9EC;
+      --accent-purple-strong: #7F77DD;
+      --accent-blue: #378ADD;
+      --border: #1A2D45;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
     }
 
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      background:
-        radial-gradient(circle at top left, #fffcf8 0, #faf8f5 36%, #f5f0ea 100%);
+      background: var(--bg);
       color: var(--text);
       min-height: 100vh;
     }
@@ -32,152 +34,260 @@
     .shell {
       max-width: 980px;
       margin: 0 auto;
-      padding: 24px 16px 56px;
+      padding: 16px 16px 40px;
     }
 
     .card {
-      background: var(--panel);
-      border: 1px solid var(--line);
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
+      overflow: hidden;
     }
 
     .hero {
-      padding: 28px;
-      margin-top: 20px;
-      overflow: hidden;
-      position: relative;
+      background: var(--bg);
+      padding: 48px 28px 32px;
+      text-align: center;
     }
 
-    .hero::after {
-      content: "";
-      position: absolute;
-      right: -60px;
-      top: -60px;
-      width: 180px;
-      height: 180px;
-      border-radius: 50%;
-      background: linear-gradient(180deg, rgba(196, 122, 74, 0.15), rgba(196, 122, 74, 0.02));
-      pointer-events: none;
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      border: 1px solid var(--accent-strong);
+      border-radius: 99px;
+      padding: 4px 12px;
+      margin-bottom: 24px;
+      text-transform: uppercase;
     }
 
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+    .logo {
+      font-size: 52px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -2px;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .logo-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      letter-spacing: 0.04em;
+    }
+
+    .headline {
+      font-size: 21px;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+
+    .headline em {
+      color: var(--accent);
+      font-style: normal;
+    }
+
+    .sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin-bottom: 32px;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      margin-bottom: 36px;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-n {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .stat-l {
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    .divider-v {
+      width: 1px;
+      background: var(--border);
+      align-self: stretch;
+    }
+
+    .cta-main {
+      display: block;
+      width: 100%;
+      background: var(--accent-strong);
+      color: var(--text);
+      border: none;
+      border-radius: 10px;
+      padding: 16px;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      margin-bottom: 12px;
+      transition: transform 0.16s ease, opacity 0.16s ease;
+    }
+
+    .cta-main:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+
+    .cta-hint {
       font-size: 12px;
-      color: var(--accent-strong);
-      border: 1px solid var(--line);
-      background: var(--soft);
-      border-radius: 999px;
-      padding: 8px 12px;
+      color: var(--text-dim);
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .section {
+      background: var(--bg-secondary);
+      padding: 24px 28px;
+    }
+
+    .section-title {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      text-transform: uppercase;
       margin-bottom: 16px;
     }
 
-    h1, h2, h3, p { margin: 0; }
-    .hero h1 {
-      font-size: clamp(28px, 5vw, 52px);
-      line-height: 1.08;
-      letter-spacing: -0.03em;
-      max-width: 680px;
-    }
-    .hero .sub {
-      margin-top: 14px;
-      color: var(--muted);
-      font-size: 15px;
-      line-height: 1.75;
-      max-width: 720px;
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
     }
 
-    .hero-minimal {
-      min-height: 48vh;
+    .persona-tag {
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 500;
+    }
+
+    .tag-a {
+      background: #0C2A4A;
+      color: var(--accent);
+    }
+
+    .tag-b {
+      background: #1A1040;
+      color: var(--accent-purple);
+    }
+
+    .tag-c {
+      background: #05251A;
+      color: var(--accent);
+    }
+
+    .track-row {
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .track {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
       align-items: center;
-      text-align: center;
-      padding: 42px 20px;
-    }
-    .hero-minimal::after { display: none; }
-    .hero-minimal h1 {
-      max-width: none;
-      margin: 0;
-    }
-
-    button {
-      border: 0;
+      gap: 14px;
       cursor: pointer;
-      transition: transform .16s ease, box-shadow .16s ease, opacity .16s ease;
-      font: inherit;
-    }
-    button:hover { transform: translateY(-1px); }
-    button:disabled { cursor: not-allowed; opacity: 0.55; transform: none; }
-
-    .btn-primary {
-      background: var(--accent-strong);
-      color: #fff;
-      padding: 14px 20px;
-      border-radius: 14px;
-      box-shadow: 0 12px 30px rgba(168, 93, 50, 0.18);
-      font-weight: 700;
+      transition: border-color 0.16s ease, background 0.16s ease;
     }
 
-    .btn-secondary {
-      background: #fff;
-      color: var(--accent-strong);
-      padding: 14px 20px;
-      border-radius: 14px;
-      border: 1px solid var(--line);
-      font-weight: 700;
+    .track:hover {
+      border-color: var(--accent-strong);
+      background: rgba(93, 202, 165, 0.05);
+    }
+
+    .track-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .track-text .t1 {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .track-text .t2 {
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    .reveal {
+      background: var(--bg);
+      padding: 24px 28px 32px;
+    }
+
+    .quotes {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .quote-item {
+      background: var(--bg-secondary);
+      border-left: 2px solid var(--accent-strong);
+      border-radius: 0 8px 8px 0;
+      padding: 10px 14px;
+      font-size: 13px;
+      color: #8AACCC;
+      line-height: 1.55;
+      font-style: italic;
+    }
+
+    .quote-item.purple {
+      border-left-color: var(--accent-purple-strong);
+      color: var(--accent-purple);
+    }
+
+    .quote-item.teal {
+      border-left-color: var(--accent-strong);
+      color: #7DCAAC;
+    }
+
+    .footer-bar {
+      background: var(--bg-tertiary);
+      padding: 16px 28px;
+      text-align: center;
+    }
+
+    .footer-txt {
+      font-size: 11px;
+      color: #2A3D54;
     }
 
     .screen { display: none; }
     .screen.active { display: block; }
 
-    .track-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin-top: 24px;
-    }
-
-    .track-card {
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 22px 18px;
-      background: linear-gradient(180deg, #ffffff, #fbf8f5);
-      cursor: pointer;
-      transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
-      text-align: center;
-    }
-    .track-card:hover {
-      border-color: var(--accent);
-      box-shadow: 0 8px 24px rgba(168, 93, 50, 0.12);
-      transform: translateY(-2px);
-    }
-    .track-card .track-letter {
-      font-size: 36px;
-      font-weight: 800;
-      color: var(--accent-strong);
-      line-height: 1;
-    }
-    .track-card .track-name {
-      font-size: 16px;
-      font-weight: 700;
-      margin-top: 10px;
-      color: var(--text);
-    }
-    .track-card .track-desc {
-      font-size: 13px;
-      color: var(--muted);
-      margin-top: 8px;
-      line-height: 1.6;
-    }
-
-    .test-wrap,
-    .result-wrap {
-      margin-top: 22px;
-      padding: 22px;
+    .test-wrap, .result-wrap {
+      margin-top: 20px;
+      padding: 24px 28px;
     }
 
     .topbar {
@@ -185,15 +295,28 @@
       justify-content: space-between;
       align-items: center;
       gap: 16px;
-      margin-bottom: 18px;
+      margin-bottom: 24px;
       flex-wrap: wrap;
+    }
+
+    .track-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 999px;
+      padding: 6px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
     }
 
     .progress {
       flex: 1;
       min-width: 240px;
-      height: 10px;
-      background: #f0e8e0;
+      height: 6px;
+      background: var(--border);
       border-radius: 999px;
       overflow: hidden;
       position: relative;
@@ -203,28 +326,15 @@
       display: block;
       width: 0;
       height: 100%;
-      background: linear-gradient(90deg, #d4956a, #a85d32);
+      background: linear-gradient(90deg, var(--accent), var(--accent-strong));
       border-radius: inherit;
-      transition: width .22s ease;
+      transition: width 0.22s ease;
     }
 
     .progress-text {
-      color: var(--muted);
-      font-size: 13px;
+      color: var(--text-muted);
+      font-size: 12px;
       white-space: nowrap;
-    }
-
-    .track-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      border-radius: 999px;
-      padding: 6px 12px;
-      background: var(--soft);
-      border: 1px solid var(--line);
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--accent-strong);
     }
 
     .question-list {
@@ -233,10 +343,10 @@
     }
 
     .question {
-      border: 1px solid var(--line);
-      border-radius: 18px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
       padding: 18px;
-      background: linear-gradient(180deg, #ffffff, #fdfaf7);
+      background: var(--bg);
     }
 
     .question-meta {
@@ -244,8 +354,8 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      margin-bottom: 10px;
-      color: var(--muted);
+      margin-bottom: 12px;
+      color: var(--text-muted);
       font-size: 12px;
     }
 
@@ -254,21 +364,23 @@
       align-items: center;
       gap: 6px;
       border-radius: 999px;
-      padding: 6px 10px;
-      background: var(--soft);
-      border: 1px solid var(--line);
+      padding: 4px 8px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      font-size: 11px;
     }
 
     .question-title {
-      font-size: 16px;
+      font-size: 15px;
       line-height: 1.7;
       white-space: pre-wrap;
+      color: var(--text);
+      margin-bottom: 16px;
     }
 
     .options {
       display: grid;
       gap: 10px;
-      margin-top: 14px;
     }
 
     .option {
@@ -276,16 +388,17 @@
       align-items: flex-start;
       gap: 12px;
       padding: 14px 14px;
-      border-radius: 14px;
-      border: 1px solid var(--line);
-      background: #fff;
-      transition: border-color .16s ease, background .16s ease, transform .16s ease;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-secondary);
+      transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s ease;
       cursor: pointer;
     }
 
     .option:hover {
-      border-color: #d4b8a0;
-      background: #fdf8f4;
+      border-color: var(--accent-strong);
+      background: rgba(93, 202, 165, 0.05);
+      transform: translateY(-1px);
     }
 
     .option input {
@@ -297,21 +410,23 @@
 
     .option-code {
       font-weight: 800;
-      color: var(--accent-strong);
-      min-width: 22px;
+      color: var(--accent);
+      min-width: 20px;
+      font-size: 14px;
     }
 
     .option-label {
       font-size: 14px;
       line-height: 1.7;
-      color: #3a302a;
+      color: var(--text);
+      flex: 1;
     }
 
     .option-score {
-      font-size: 12px;
-      color: var(--muted);
-      margin-left: auto;
+      font-size: 11px;
+      color: var(--text-muted);
       white-space: nowrap;
+      align-self: center;
     }
 
     .actions-bottom {
@@ -320,33 +435,50 @@
       align-items: center;
       gap: 12px;
       flex-wrap: wrap;
-      margin-top: 18px;
-      padding-top: 6px;
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
     }
 
     .hint {
-      color: var(--muted);
-      font-size: 13px;
+      color: var(--text-muted);
+      font-size: 12px;
       line-height: 1.7;
+    }
+
+    .btn-secondary {
+      background: var(--bg-secondary);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-strong);
+      background: rgba(93, 202, 165, 0.05);
     }
 
     .result-layout {
       display: grid;
-      gap: 18px;
+      gap: 20px;
     }
 
     .result-top {
       display: grid;
       grid-template-columns: 0.9fr 1.1fr;
-      gap: 18px;
+      gap: 20px;
       align-items: stretch;
     }
 
     .poster-box, .type-box, .analysis-box, .score-box, .note-box {
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 18px;
-      background: linear-gradient(180deg, #ffffff, #fdfaf7);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      background: var(--bg);
     }
 
     .poster-box {
@@ -355,20 +487,7 @@
       min-height: 280px;
       overflow: hidden;
       position: relative;
-      background:
-        radial-gradient(circle at top right, rgba(196,122,74,0.14), rgba(196,122,74,0) 40%),
-        linear-gradient(180deg, #ffffff, #faf6f1);
-    }
-    .poster-box::after {
-      content: "";
-      position: absolute;
-      right: -46px;
-      bottom: -46px;
-      width: 140px;
-      height: 140px;
-      border-radius: 50%;
-      background: linear-gradient(180deg, rgba(196,122,74,0.1), rgba(196,122,74,0.01));
-      pointer-events: none;
+      background: var(--bg-secondary);
     }
 
     .poster-image {
@@ -376,18 +495,20 @@
       min-height: 220px;
       max-height: 460px;
       object-fit: contain;
-      border-radius: 18px;
-      background: rgba(255,255,255,0.75);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
       position: relative;
       z-index: 1;
     }
+
     .poster-box.no-image .poster-image {
       display: none;
     }
+
     .poster-caption {
       margin-top: 14px;
-      color: var(--muted);
-      font-size: 14px;
+      color: var(--text-muted);
+      font-size: 13px;
       line-height: 1.8;
       position: relative;
       z-index: 1;
@@ -395,105 +516,119 @@
     }
 
     .type-kicker {
-      font-size: 12px;
-      color: var(--accent-strong);
+      font-size: 11px;
+      color: var(--accent);
       margin-bottom: 8px;
-      letter-spacing: .06em;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
     }
+
     .type-name {
-      font-size: clamp(30px, 5vw, 48px);
+      font-size: clamp(28px, 5vw, 42px);
       line-height: 1.08;
       letter-spacing: -0.03em;
+      color: var(--text);
+      margin-bottom: 12px;
     }
+
     .type-subname {
-      margin-top: 10px;
-      color: var(--muted);
-      font-size: 14px;
+      margin-top: 8px;
+      color: var(--text-muted);
+      font-size: 13px;
       line-height: 1.8;
     }
+
     .match {
-      margin-top: 18px;
+      margin-top: 16px;
       display: inline-flex;
       align-items: center;
       gap: 8px;
       border-radius: 999px;
-      padding: 10px 14px;
-      background: var(--soft);
-      border: 1px solid var(--line);
-      color: var(--accent-strong);
+      padding: 8px 12px;
+      background: rgba(93, 202, 165, 0.1);
+      border: 1px solid var(--accent-strong);
+      color: var(--accent);
       font-weight: 700;
-      font-size: 14px;
+      font-size: 13px;
       line-height: 1.4;
     }
 
     .analysis-box h3, .score-box h3, .note-box h3 {
-      font-size: 16px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
       margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
     }
 
     .analysis-box p {
       margin: 0;
-      color: #3a302a;
-      font-size: 15px;
-      line-height: 1.9;
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.8;
       white-space: pre-wrap;
     }
 
     .score-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
+      gap: 12px;
     }
 
     .score-item {
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 12px;
-      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      background: var(--bg-secondary);
     }
+
     .score-item .k {
       font-size: 12px;
-      color: var(--muted);
+      color: var(--text-muted);
       margin-bottom: 6px;
     }
+
     .score-item .v {
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 800;
-      color: var(--accent-strong);
+      color: var(--accent);
     }
 
     .score-bar-wrap {
       margin-top: 8px;
-      height: 8px;
-      background: #f0e8e0;
+      height: 4px;
+      background: var(--border);
       border-radius: 999px;
       overflow: hidden;
     }
+
     .score-bar-fill {
       height: 100%;
-      background: linear-gradient(90deg, #d4956a, #a85d32);
+      background: linear-gradient(90deg, var(--accent), var(--accent-strong));
       border-radius: inherit;
-      transition: width .4s ease;
+      transition: width 0.4s ease;
     }
 
     .note-box p {
       margin: 0;
-      color: var(--muted);
+      color: var(--text-muted);
       font-size: 13px;
       line-height: 1.8;
     }
 
     .hidden-hint {
-      border: 2px dashed var(--accent);
-      border-radius: 14px;
-      padding: 16px;
+      border: 2px dashed var(--accent-strong);
+      border-radius: 10px;
+      padding: 14px;
       margin-top: 12px;
-      background: rgba(196, 122, 74, 0.06);
+      background: rgba(93, 202, 165, 0.05);
     }
+
     .hidden-hint p {
-      color: var(--accent-strong);
-      font-size: 14px;
-      line-height: 1.8;
+      color: var(--accent);
+      font-size: 13px;
+      line-height: 1.6;
       font-weight: 600;
     }
 
@@ -503,63 +638,97 @@
       align-items: center;
       gap: 12px;
       flex-wrap: wrap;
-      margin-top: 22px;
-    }
-
-    .footer-note {
-      margin-top: 16px;
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.7;
-      text-align: center;
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
     }
 
     @media (max-width: 860px) {
       .result-top { grid-template-columns: 1fr; }
-      .track-grid { grid-template-columns: 1fr; }
+      .score-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 600px) {
-      .shell { padding: 14px 12px 42px; }
-      .hero, .test-wrap, .result-wrap { padding: 16px; }
-      .hero h1 { font-size: 32px; }
-      .question-title { font-size: 15px; }
-      .score-grid { grid-template-columns: 1fr; }
+      .shell { padding: 12px 12px 32px; }
+      .hero, .test-wrap, .result-wrap { padding: 20px 16px; }
+      .logo { font-size: 42px; }
+      .headline { font-size: 18px; }
+      .stats { gap: 20px; }
     }
   </style>
 </head>
 <body>
   <div class="shell">
     <section id="intro" class="screen active">
-      <div class="hero card hero-minimal">
-        <div class="eyebrow">BBTI v3.0 · Bank Big Type Indicator</div>
-        <h1>被套牢人格测试</h1>
-        <div class="sub" style="margin-top: 16px;">
-          三条赛道完全独立 · 每赛道12题 · 7个专属人格 · 1个隐藏彩蛋<br>
-          仅供娱乐，禁止商业盈利
+      <div class="card">
+        <div class="hero">
+          <div class="tag">银行从业者专属</div>
+          <div class="logo">BBTI</div>
+          <div class="logo-sub">Bank Big Type Indicator</div>
+          <div class="headline">你知道自己是<em>哪种</em>银行人吗？</div>
+          <div class="sub">MBTI 测你的灵魂<br>BBTI 测你的工位</div>
+          <div class="stats">
+            <div class="stat"><div class="stat-n">12题</div><div class="stat-l">约3分钟</div></div>
+            <div class="divider-v"></div>
+            <div class="stat"><div class="stat-n">22种</div><div class="stat-l">专属人格</div></div>
+            <div class="divider-v"></div>
+            <div class="stat"><div class="stat-n">1个</div><div class="stat-l">隐藏彩蛋</div></div>
+          </div>
+          <button class="cta-main" id="startBtn">开始测试 — 先选你的赛道</button>
+          <div class="cta-hint">仅供娱乐，禁止用于招聘或绩效评定</div>
         </div>
-        <div style="margin-top: 28px; display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 680px;">
-          <h3 style="font-size: 15px; color: var(--muted);">选择你的赛道</h3>
-          <div class="track-grid" id="trackGrid">
-            <div class="track-card" data-track="A">
-              <div class="track-letter">A</div>
-              <div class="track-name">支行业务岗</div>
-              <div class="track-desc">客户经理 / 理财经理 / 小微信贷经理 / 团队长 / 支行行长</div>
+
+        <div class="section">
+          <div class="section-title">三条赛道，选最适合你的</div>
+          <div class="track-row" id="trackRow">
+            <div class="track" data-track="A">
+              <div class="track-dot" style="background: var(--accent-blue);"></div>
+              <div class="track-text">
+                <div class="t1">支行业务岗</div>
+                <div class="t2">客户经理 / 团队长 / 支行行长</div>
+              </div>
             </div>
-            <div class="track-card" data-track="B">
-              <div class="track-letter">B</div>
-              <div class="track-name">部门岗</div>
-              <div class="track-desc">中台业务推动岗 / 产品经理 / 运营管理 / 合规风控 / 战略规划</div>
+            <div class="track" data-track="B">
+              <div class="track-dot" style="background: var(--accent-purple-strong);"></div>
+              <div class="track-text">
+                <div class="t1">分行 / 总行部门岗</div>
+                <div class="t2">产品经理 / 合规风控 / 中台推动岗</div>
+              </div>
             </div>
-            <div class="track-card" data-track="C">
-              <div class="track-letter">C</div>
-              <div class="track-name">研发技术岗</div>
-              <div class="track-desc">IT研发 / 数据分析 / 系统架构 / 运维 / 科技条线管理</div>
+            <div class="track" data-track="C">
+              <div class="track-dot" style="background: var(--accent-strong);"></div>
+              <div class="track-text">
+                <div class="t1">总行研发技术岗</div>
+                <div class="t2">IT研发 / 数据 / 系统架构 / 运维</div>
+              </div>
             </div>
           </div>
+          <div class="section-title">测出来的可能是</div>
+          <div class="tag-row">
+            <span class="persona-tag tag-a">指标殉道者</span>
+            <span class="persona-tag tag-b">产品孤儿</span>
+            <span class="persona-tag tag-c">无语守夜人</span>
+            <span class="persona-tag tag-a">季末战神</span>
+            <span class="persona-tag tag-b">合规夹心饼</span>
+            <span class="persona-tag tag-c">需求垃圾桶</span>
+            <span class="persona-tag tag-a">微笑面具人</span>
+            <span class="persona-tag tag-b">存在感幽灵</span>
+            <span class="persona-tag tag-c">技术债收藏家</span>
+            <span class="persona-tag tag-a" style="background: #1A0A08; color: #F09595;">自由预备役 ✦ 隐藏</span>
+          </div>
         </div>
-        <div class="footer-note" style="margin-top: 32px;">
-          BBTI v3.0 · Bank Big Type Indicator · 被套牢人格测试 · 仅供娱乐，禁止商业盈利
+
+        <div class="reveal">
+          <div class="section-title" style="color: var(--text-dim);">你可能会在题目里看见自己</div>
+          <div class="quotes">
+            <div class="quote-item teal">月末最后一天，你还差8万存款完成指标，距下班还有2小时……</div>
+            <div class="quote-item purple">你的产品方案已经是第五版了。前台说太复杂，技术说排期三个月，领导说方向要调整……</div>
+            <div class="quote-item">你已经按需求开发了80%，业务突然说「方向调了，前面的先放一放」……</div>
+          </div>
+        </div>
+
+        <div class="footer-bar">
+          <div class="footer-txt">BBTI · 银行牛马格测试 · 仅供娱乐</div>
         </div>
       </div>
     </section>
@@ -576,9 +745,9 @@
 
         <div class="actions-bottom">
           <div class="hint" id="testHint">全选完才会放行。世界已经够乱了，起码把题做完整。</div>
-          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
             <button id="backIntroBtn" class="btn-secondary">返回首页</button>
-            <button id="submitBtn" class="btn-primary" disabled>提交并查看结果</button>
+            <button id="submitBtn" class="cta-main" disabled>提交并查看结果</button>
           </div>
         </div>
       </div>
@@ -614,7 +783,7 @@
           <div class="note-box">
             <h3>扎心评语</h3>
             <p id="resultZhaXin"></p>
-            <div id="hiddenHint" class="hidden-hint" style="display:none;"></div>
+            <div id="hiddenHint" class="hidden-hint" style="display: none;"></div>
           </div>
 
           <div class="note-box">
@@ -624,9 +793,9 @@
         </div>
 
         <div class="result-actions">
-          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
             <button id="restartBtn" class="btn-secondary">重新测试</button>
-            <button id="toTopBtn" class="btn-primary">回到首页</button>
+            <button id="toTopBtn" class="cta-main">回到首页</button>
           </div>
         </div>
       </div>
@@ -1012,253 +1181,177 @@
           quote: '他说「我不懂技术，你想办法就好」——这句话我今年听了二十七遍。',
           image: '甲方翻译官.jpg',
           desc: '你的核心工作是把「我想要一个很厉害的功能」翻译成可执行的技术语言，然后把「这个做不了」翻译成业务能接受的说法。你是两边的唯一缓冲层，两边都不完全理解你，但两边都需要你。\n\n你花了大量精力在沟通上，但你的绩效只看代码产出。',
-          zhaxin: '你在技术和业务之间做了无数次翻译，但两边永远不会真正理解对方。你只能继续翻。',
-          trigger: (scores, total) => scores[2] === 3 && scores[6] === 3
+          zhaxin: '你在技术和业务之间做了无数次翻译，但两边永远不会真正理解对方的语言。',
+          trigger: (scores, total) => scores[3] === 3 && (scores[6] === 2 || scores[6] === 3)
         },
         {
           code: 'INFRA-GHOST',
           name: '隐形基础设施',
           track: 'C',
-          quote: '稳定运行了三个月，没有人提到我。这就是我工作好的证明。',
+          quote: '系统稳定的时候，没有人知道你是谁。',
           image: '隐形基础设施.jpg',
-          desc: '你做的事情越好，就越没有人注意到你。数据管道不堵了，没人说好；网络不断了，没人感谢。你是银行的基础设施——必要，稳定，但从不显眼。直到你消失，才有人想起来。\n\n你用隐形换来了整个系统的稳定，但你也把自己换进了一个从不被看见的位置。',
-          zhaxin: '你不是没有贡献，你的贡献只有在出事的时候才会被记住——以反向的方式。',
-          trigger: (scores, total) => scores[7] === 3 && (scores[10] === 2 || scores[10] === 3)
-        },
-        {
-          code: 'LEGACY-HERO',
-          name: '代码还债侠',
-          track: 'C',
-          quote: '前人挖坑，我来填；我挖的坑，留给后人。薪火相传。',
-          image: '代码还债侠.jpg',
-          desc: '你接手了别人留下的遗产代码，你在上面加了自己的逻辑，你知道你离开后会有另一个人接手你现在的困境。这是银行IT人的传承——不是技术的传承，是痛苦的传承。\n\n你看到的那些「临时方案」，都是当年某个人的「最终方案」。你现在的「临时方案」，是下一个人的噩梦。',
-          zhaxin: '你不是开发，你是考古学家兼爆破专家，在一个越来越危险的遗址上继续施工。',
-          trigger: (scores, total) => scores[4] === 3 && (scores[1] === 2 || scores[1] === 3) && total >= 24
+          desc: '你负责的系统像空气一样——存在的时候没人注意，消失的时候所有人慌了。你是银行科技的无名英雄，默默维护着所有业务的底层支撑。\n\n你的价值，体现在每一次系统稳定运行的背后。但这些，永远不会出现在业绩报告里。',
+          zhaxin: '你是银行科技的地基，但地基永远不会被人看到。',
+          trigger: (scores, total) => scores[7] === 3 && (scores[1] === 2 || scores[1] === 3)
         },
         {
           code: 'GOLD-WIDOW-C',
           name: '金饭碗遗孀',
           track: 'C',
-          quote: '当初进银行是因为「稳定」，现在的稳定是：稳定地感觉不对劲。',
+          quote: '那个金饭碗还在，只是里面的饭越来越少，但我还是捧着。',
           image: '金饭碗遗孀(C).jpg',
-          desc: '你是技术人，当年有大厂的机会，你选了银行，因为稳定、因为体面、因为父母满意。现在你看着朋友们在大厂拿年终奖，你在等年终绩效考核结果，刷着「银行IT跳大厂经验贴」。\n\n你没有后悔，你只是越来越不确定当年的那个选择是对的。',
-          zhaxin: '你来银行是为了安全感，但你最不安全的感觉，恰恰来自于你现在的处境。',
+          desc: '还记得进银行时亲戚们的羡慕眼神，那种「你真有出息」的光。现在每次回家还要表演「工作很好」，维护着一个正在悄悄掉色的人设。你不是骗他们，你只是不忍心让那个曾经骄傲的自己消失。\n\n你上一次真的觉得这份工作值得，是什么时候来着？',
+          zhaxin: '你花了多少精力维护「金饭碗」的故事，就有多少精力没有用来想清楚自己真正想要什么。',
           trigger: (scores, total) => scores[10] === 3 && (scores[9] === 2 || scores[9] === 3) && (scores[8] === 2 || scores[8] === 3)
+        }
+      ],
+      hidden: [
+        {
+          code: 'FREE-AGENT',
+          name: '自由预备役',
+          track: 'ALL',
+          quote: '你已经在崩溃的边缘，但还保留着最后一点清醒。',
+          image: '自由预备役.jpg',
+          desc: '你对现状的不满已经到达了临界点，随时可能爆发。你不是没有能力，不是没有希望，只是被银行的体系磨得失去了棱角。你在等待一个时机，一个能够彻底改变现状的机会。\n\n你是银行里的「预备逃亡者」，随时准备按下人生的重启键。',
+          zhaxin: '你不是没有选择，只是还没有勇气。但你知道，那个选择一直在那里。',
+          trigger: (cCount) => cCount >= 8
         }
       ]
     };
 
-    const HIDDEN_PERSONALITY = {
-      code: 'QUIT-SOON',
-      name: '自由预备役',
-      track: '隐藏彩蛋',
-      quote: '我不是找不到方向，我只是还没按下那个发送键。今天不是，但快了。',
-      image: '自由预备役.jpg',
-      desc: '你不是在上班，你是在给辞职凑证据。每一天都是新的素材，每一个会议都是新的理由，每一次考核都是新的确认。你比任何人都清楚，那一天会来的。\n\n你的备忘录里有计划，你的银行卡里有存款，你的简历随时可以更新。你不是没准备好，你只是在等一个合适的理由——或者等一件事终于让你不再需要理由。\n\n每一次你说「再等等」，其实你都知道这次等的是什么。',
-      zhaxin: '你早就在心里辞过很多次了。每一次都是真心的。但你还在。——这才是最扎心的那句话。'
-    };
-
     const SCORE_LEVELS = [
-      { min: 12, max: 18, label: '佛系运转中', desc: '你要么刚入行，要么已经完全麻木——这两种结局的面部表情是一样的。' },
-      { min: 19, max: 24, label: '高压运转中', desc: '你的身体在银行，灵魂每天下午三点就已经到家了。' },
-      { min: 25, max: 30, label: '临界边缘人', desc: '你不是在上班，你是在积累辞职的素材，每天都有新进展。' },
-      { min: 31, max: 36, label: '裸辞预备役候选', desc: '请确认你在12题里选了几次C。超过8次，你解锁了隐藏人格。' }
+      { min: 12, max: 18, label: '压力耐受者', desc: '你还能扛，暂时没被压垮' },
+      { min: 19, max: 26, label: '压力适应者', desc: '压力已经是日常，但你还能消化' },
+      { min: 27, max: 36, label: '压力超载者', desc: '再压下去，可能就要崩了' }
     ];
 
     const app = {
-      track: null,
+      track: 'A',
       answers: {}
     };
 
-    const screens = {
-      intro: document.getElementById('intro'),
-      test: document.getElementById('test'),
-      result: document.getElementById('result')
-    };
-
-    const questionList = document.getElementById('questionList');
-    const progressBar = document.getElementById('progressBar');
-    const progressText = document.getElementById('progressText');
-    const submitBtn = document.getElementById('submitBtn');
-    const testHint = document.getElementById('testHint');
-    const trackBadge = document.getElementById('trackBadge');
-
-    function showScreen(name) {
-      Object.entries(screens).forEach(([key, el]) => {
-        el.classList.toggle('active', key === name);
-      });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function getQuestions() {
-      return QUESTIONS[app.track] || [];
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
     }
 
     function renderQuestions() {
-      const questions = getQuestions();
-      questionList.innerHTML = '';
-      questions.forEach((q, index) => {
-        const card = document.createElement('article');
-        card.className = 'question';
-        card.innerHTML = `
+      const qs = QUESTIONS[app.track];
+      const html = qs.map((q, idx) => `
+        <div class="question" data-id="${q.id}">
           <div class="question-meta">
-            <div class="badge">第 ${index + 1} 题</div>
-            <div>${q.dim}</div>
+            <span>Q${idx + 1}</span>
+            <span class="badge">${q.dim}</span>
           </div>
           <div class="question-title">${q.text}</div>
           <div class="options">
-            ${q.options.map((opt, i) => {
-              const code = ['A', 'B', 'C'][i];
-              const checked = app.answers[q.id] === opt.score ? 'checked' : '';
-              const scoreLabel = opt.score === 1 ? '低压' : opt.score === 2 ? '拉扯中' : '已麻木';
+            ${q.options.map((opt, oidx) => {
+              const code = ['A', 'B', 'C'][oidx];
+              const checked = app.answers[q.id] === opt.score;
               return `
                 <label class="option">
-                  <input type="radio" name="${q.id}" value="${opt.score}" ${checked} />
-                  <div class="option-code">${code}</div>
-                  <div class="option-label">${opt.label}</div>
-                  <div class="option-score">${scoreLabel}</div>
+                  <input type="radio" name="q${q.id}" value="${opt.score}" ${checked ? 'checked' : ''} />
+                  <span class="option-code">${code}</span>
+                  <span class="option-label">${opt.label}</span>
+                  <span class="option-score">${opt.score} 分</span>
                 </label>
               `;
             }).join('')}
           </div>
-        `;
-        questionList.appendChild(card);
-      });
+        </div>
+      `).join('');
+      document.getElementById('questionList').innerHTML = html;
+      updateProgress();
+      updateSubmitBtn();
 
-      questionList.querySelectorAll('input[type="radio"]').forEach(input => {
+      document.querySelectorAll('.option input').forEach(input => {
         input.addEventListener('change', (e) => {
-          const { name, value } = e.target;
-          app.answers[name] = Number(value);
+          const qid = e.target.closest('.question').dataset.id;
+          app.answers[qid] = parseInt(e.target.value);
           updateProgress();
+          updateSubmitBtn();
         });
       });
-
-      updateProgress();
     }
 
     function updateProgress() {
-      const questions = getQuestions();
-      const total = questions.length;
-      const done = questions.filter(q => app.answers[q.id] !== undefined).length;
-      const percent = total ? (done / total) * 100 : 0;
-      progressBar.style.width = `${percent}%`;
-      progressText.textContent = `${done} / ${total}`;
-      const complete = done === total && total > 0;
-      submitBtn.disabled = !complete;
-      testHint.textContent = complete
-        ? '都做完了。现在可以把你的电子魂魄交给结果页审判。'
-        : '全选完才会放行。世界已经够乱了，起码把题做完整。';
+      const qs = QUESTIONS[app.track];
+      const answered = Object.keys(app.answers).length;
+      const percent = (answered / qs.length) * 100;
+      document.getElementById('progressBar').style.width = `${percent}%`;
+      document.getElementById('progressText').textContent = `${answered} / ${qs.length}`;
     }
 
-    function computeScores() {
-      const questions = getQuestions();
-      const scores = questions.map(q => app.answers[q.id] || 0);
-      const total = scores.reduce((a, b) => a + b, 0);
-      const cCount = scores.filter(s => s === 3).length;
-      return { scores, total, cCount };
-    }
-
-    function matchPersonality(scores, total, cCount) {
-      if (cCount >= 8) {
-        return {
-          ...HIDDEN_PERSONALITY,
-          isHidden: true,
-          modeKicker: '隐藏人格已激活',
-          badge: '稀有人格解锁！全测试约4%的银行人能触发此人格',
-          sub: '系统检测到您的答题模式高度一致……'
-        };
+    function updateSubmitBtn() {
+      const qs = QUESTIONS[app.track];
+      const answered = Object.keys(app.answers).length;
+      const submitBtn = document.getElementById('submitBtn');
+      if (answered === qs.length) {
+        submitBtn.disabled = false;
+        submitBtn.style.opacity = '1';
+      } else {
+        submitBtn.disabled = true;
+        submitBtn.style.opacity = '0.6';
       }
-
-      const personalities = PERSONALITIES[app.track] || [];
-      for (const p of personalities) {
-        if (p.trigger(scores, total)) {
-          return {
-            ...p,
-            isHidden: false,
-            modeKicker: '你的主类型',
-            badge: `赛道 ${app.track} · ${TRACK_INFO[app.track].name}`,
-            sub: `总分 ${total} / 36 · ${getScoreLevel(total).label}`
-          };
-        }
-      }
-
-      const fallback = getFallbackPersonality(total);
-      return {
-        ...fallback,
-        isHidden: false,
-        modeKicker: '总分兜底匹配',
-        badge: `赛道 ${app.track} · ${TRACK_INFO[app.track].name}`,
-        sub: `总分 ${total} / 36 · ${getScoreLevel(total).label}`
-      };
-    }
-
-    function getScoreLevel(total) {
-      return SCORE_LEVELS.find(l => total >= l.min && total <= l.max) || SCORE_LEVELS[0];
-    }
-
-    function getFallbackPersonality(total) {
-      const personalities = PERSONALITIES[app.track] || [];
-      if (total >= 31) {
-        return personalities.find(p => p.code === (app.track === 'A' ? 'KPI-DEAD' : app.track === 'B' ? 'PM-ALONE' : 'LEGACY-HERO')) || personalities[0];
-      }
-      if (total >= 25) {
-        return personalities.find(p => p.code === (app.track === 'A' ? 'BOSS-ECHO' : app.track === 'B' ? 'SLIDE-MAGE' : 'SYS-WATCH')) || personalities[0];
-      }
-      if (total >= 19) {
-        return personalities.find(p => p.code === (app.track === 'A' ? 'WORD-BOT' : app.track === 'B' ? 'COMP-FILL' : 'DEBT-KEEPER')) || personalities[0];
-      }
-      return personalities.find(p => p.code === (app.track === 'A' ? 'Q-END' : app.track === 'B' ? 'VALUE-GHOST' : 'INFRA-GHOST')) || personalities[0];
     }
 
     function renderResult() {
-      const { scores, total, cCount } = computeScores();
-      const result = matchPersonality(scores, total, cCount);
+      const qs = QUESTIONS[app.track];
+      const scores = qs.map(q => app.answers[q.id]);
+      const total = scores.reduce((a, b) => a + b, 0);
+      const aCount = scores.filter(s => s === 1).length;
+      const bCount = scores.filter(s => s === 2).length;
+      const cCount = scores.filter(s => s === 3).length;
 
-      document.getElementById('resultModeKicker').textContent = result.modeKicker;
-      document.getElementById('resultTypeName').textContent = `${result.name}`;
-      document.getElementById('matchBadge').textContent = result.badge;
-      document.getElementById('resultTypeSub').textContent = result.sub;
+      let result = PERSONALITIES.hidden[0];
+      if (cCount < 8) {
+        const trackPersons = PERSONALITIES[app.track];
+        const matched = trackPersons.find(p => p.trigger(scores, total));
+        if (matched) {
+          result = matched;
+        } else {
+          if (total <= 18) {
+            result = trackPersons.find(p => p.code === 'Q-END') || trackPersons[0];
+          } else if (total <= 26) {
+            result = trackPersons.find(p => p.code === 'BOSS-ECHO') || trackPersons[1];
+          } else {
+            result = trackPersons.find(p => p.code === 'KPI-DEAD') || trackPersons[0];
+          }
+        }
+      }
+
+      const scoreLevel = SCORE_LEVELS.find(level => total >= level.min && total <= level.max);
+
+      document.getElementById('resultModeKicker').textContent = cCount >= 8 ? '隐藏人格' : '你的主类型';
+      document.getElementById('resultTypeName').textContent = result.name;
+      document.getElementById('matchBadge').innerHTML = `<span>✨</span> ${result.quote}`;
+      document.getElementById('resultTypeSub').textContent = TRACK_INFO[app.track].desc;
       document.getElementById('resultDesc').textContent = result.desc;
-      document.getElementById('posterCaption').textContent = `"${result.quote}"`;
       document.getElementById('resultZhaXin').textContent = result.zhaxin;
 
-      const posterBox = document.getElementById('posterBox');
-      const posterImage = document.getElementById('posterImage');
       const imageSrc = encodeURI(`./各人格头像/${result.image}`);
-      if (imageSrc) {
+      const posterImage = document.getElementById('posterImage');
+      const posterBox = document.getElementById('posterBox');
+      if (result.image) {
         posterImage.src = imageSrc;
-        posterImage.alt = result.name;
+        posterImage.style.display = 'block';
         posterBox.classList.remove('no-image');
       } else {
-        posterImage.removeAttribute('src');
-        posterImage.alt = '';
+        posterImage.style.display = 'none';
         posterBox.classList.add('no-image');
       }
 
+      document.getElementById('posterCaption').textContent = cCount >= 8 ? '你触发了隐藏人格，这是一个危险的信号' : '';
+
       const hiddenHint = document.getElementById('hiddenHint');
-      if (result.isHidden) {
+      if (cCount >= 8) {
         hiddenHint.style.display = 'block';
-        hiddenHint.innerHTML = `
-          <p>【系统提示：检测到您的答题模式高度一致……】</p>
-          <p>【稀有人格解锁！全测试约4%的银行人能触发此人格。】</p>
-          <p>【请把这个结果截图发给你的领导，并告诉他这只是娱乐测试。】</p>
-        `;
+        hiddenHint.innerHTML = '<p>⚠️ 你已经对现状极度不满，是时候认真考虑自己的职业规划了。银行不是唯一的选择，你的人生还有其他可能。</p>';
       } else {
         hiddenHint.style.display = 'none';
       }
 
-      renderScoreGrid(scores, total, cCount);
-      showScreen('result');
-    }
-
-    function renderScoreGrid(scores, total, cCount) {
-      const questions = getQuestions();
-      const scoreLevel = getScoreLevel(total);
-      const aCount = scores.filter(s => s === 1).length;
-      const bCount = scores.filter(s => s === 2).length;
-
-      const grid = document.getElementById('scoreGrid');
-      grid.innerHTML = `
+      document.getElementById('scoreGrid').innerHTML = `
         <div class="score-item">
           <div class="k">总分</div>
           <div class="v">${total} / 36</div>
@@ -1267,7 +1360,7 @@
         <div class="score-item">
           <div class="k">压力等级</div>
           <div class="v" style="font-size: 16px;">${scoreLevel.label}</div>
-          <div style="font-size: 12px; color: var(--muted); margin-top: 4px;">${scoreLevel.desc}</div>
+          <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">${scoreLevel.desc}</div>
         </div>
         <div class="score-item">
           <div class="k">选A次数（低压）</div>
@@ -1283,20 +1376,26 @@
         </div>
         <div class="score-item">
           <div class="k">隐藏人格触发</div>
-          <div class="v" style="font-size: 14px; color: ${cCount >= 8 ? 'var(--accent-strong)' : 'var(--muted)'};">${cCount >= 8 ? '已触发 ✓' : `未触发 (需8次C, 当前${cCount}次)`}</div>
+          <div class="v" style="font-size: 14px; color: ${cCount >= 8 ? 'var(--accent)' : 'var(--text-muted)'}">${cCount >= 8 ? '已触发 ✓' : `未触发 (需8次C, 当前${cCount}次)`}</div>
         </div>
       `;
+
+      showScreen('result');
     }
 
     function startTest(track) {
       app.track = track;
       app.answers = {};
-      trackBadge.textContent = `赛道 ${track} · ${TRACK_INFO[track].name}`;
+      document.getElementById('trackBadge').textContent = `赛道 ${track} · ${TRACK_INFO[track].name}`;
       renderQuestions();
       showScreen('test');
     }
 
-    document.querySelectorAll('.track-card').forEach(card => {
+    document.getElementById('startBtn').addEventListener('click', () => {
+      document.getElementById('trackRow').style.display = 'block';
+    });
+
+    document.querySelectorAll('.track').forEach(card => {
       card.addEventListener('click', () => {
         const track = card.dataset.track;
         startTest(track);
