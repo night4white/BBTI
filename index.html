@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BBTI 被套牢人格测试</title>
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --panel: #ffffff;
+      --text: #2a221e;
+      --muted: #8a7e74;
+      --line: #e8e0d8;
+      --soft: #f8f3ee;
+      --accent: #c47a4a;
+      --accent-strong: #a85d32;
+      --accent-light: #f0ddd0;
+      --shadow: 0 16px 40px rgba(120, 80, 40, 0.08);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background:
+        radial-gradient(circle at top left, #fffcf8 0, #faf8f5 36%, #f5f0ea 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .shell {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px 16px 56px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      padding: 28px;
+      margin-top: 20px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      top: -60px;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, rgba(196, 122, 74, 0.15), rgba(196, 122, 74, 0.02));
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--accent-strong);
+      border: 1px solid var(--line);
+      background: var(--soft);
+      border-radius: 999px;
+      padding: 8px 12px;
+      margin-bottom: 16px;
+    }
+
+    h1, h2, h3, p { margin: 0; }
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 52px);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      max-width: 680px;
+    }
+    .hero .sub {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.75;
+      max-width: 720px;
+    }
+
+    .hero-minimal {
+      min-height: 48vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 42px 20px;
+    }
+    .hero-minimal::after { display: none; }
+    .hero-minimal h1 {
+      max-width: none;
+      margin: 0;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+      transition: transform .16s ease, box-shadow .16s ease, opacity .16s ease;
+      font: inherit;
+    }
+    button:hover { transform: translateY(-1px); }
+    button:disabled { cursor: not-allowed; opacity: 0.55; transform: none; }
+
+    .btn-primary {
+      background: var(--accent-strong);
+      color: #fff;
+      padding: 14px 20px;
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(168, 93, 50, 0.18);
+      font-weight: 700;
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--accent-strong);
+      padding: 14px 20px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      font-weight: 700;
+    }
+
+    .screen { display: none; }
+    .screen.active { display: block; }
+
+    .track-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .track-card {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px 18px;
+      background: linear-gradient(180deg, #ffffff, #fbf8f5);
+      cursor: pointer;
+      transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+      text-align: center;
+    }
+    .track-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 8px 24px rgba(168, 93, 50, 0.12);
+      transform: translateY(-2px);
+    }
+    .track-card .track-letter {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--accent-strong);
+      line-height: 1;
+    }
+    .track-card .track-name {
+      font-size: 16px;
+      font-weight: 700;
+      margin-top: 10px;
+      color: var(--text);
+    }
+    .track-card .track-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 8px;
+      line-height: 1.6;
+    }
+
+    .test-wrap,
+    .result-wrap {
+      margin-top: 22px;
+      padding: 22px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .progress {
+      flex: 1;
+      min-width: 240px;
+      height: 10px;
+      background: #f0e8e0;
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress > span {
+      display: block;
+      width: 0;
+      height: 100%;
+      background: linear-gradient(90deg, #d4956a, #a85d32);
+      border-radius: inherit;
+      transition: width .22s ease;
+    }
+
+    .progress-text {
+      color: var(--muted);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .track-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 999px;
+      padding: 6px 12px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-strong);
+    }
+
+    .question-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .question {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      background: linear-gradient(180deg, #ffffff, #fdfaf7);
+    }
+
+    .question-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 999px;
+      padding: 6px 10px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+    }
+
+    .question-title {
+      font-size: 16px;
+      line-height: 1.7;
+      white-space: pre-wrap;
+    }
+
+    .options {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .option {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: #fff;
+      transition: border-color .16s ease, background .16s ease, transform .16s ease;
+      cursor: pointer;
+    }
+
+    .option:hover {
+      border-color: #d4b8a0;
+      background: #fdf8f4;
+    }
+
+    .option input {
+      margin-top: 3px;
+      accent-color: var(--accent-strong);
+      transform: scale(1.1);
+      flex-shrink: 0;
+    }
+
+    .option-code {
+      font-weight: 800;
+      color: var(--accent-strong);
+      min-width: 22px;
+    }
+
+    .option-label {
+      font-size: 14px;
+      line-height: 1.7;
+      color: #3a302a;
+    }
+
+    .option-score {
+      font-size: 12px;
+      color: var(--muted);
+      margin-left: auto;
+      white-space: nowrap;
+    }
+
+    .actions-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+      padding-top: 6px;
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .result-layout {
+      display: grid;
+      gap: 18px;
+    }
+
+    .result-top {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .poster-box, .type-box, .analysis-box, .score-box, .note-box {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      background: linear-gradient(180deg, #ffffff, #fdfaf7);
+    }
+
+    .poster-box {
+      display: grid;
+      grid-template-rows: 1fr auto;
+      min-height: 280px;
+      overflow: hidden;
+      position: relative;
+      background:
+        radial-gradient(circle at top right, rgba(196,122,74,0.14), rgba(196,122,74,0) 40%),
+        linear-gradient(180deg, #ffffff, #faf6f1);
+    }
+    .poster-box::after {
+      content: "";
+      position: absolute;
+      right: -46px;
+      bottom: -46px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, rgba(196,122,74,0.1), rgba(196,122,74,0.01));
+      pointer-events: none;
+    }
+
+    .poster-image {
+      width: 100%;
+      min-height: 220px;
+      max-height: 460px;
+      object-fit: contain;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.75);
+      position: relative;
+      z-index: 1;
+    }
+    .poster-box.no-image .poster-image {
+      display: none;
+    }
+    .poster-caption {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+      position: relative;
+      z-index: 1;
+      font-style: italic;
+    }
+
+    .type-kicker {
+      font-size: 12px;
+      color: var(--accent-strong);
+      margin-bottom: 8px;
+      letter-spacing: .06em;
+    }
+    .type-name {
+      font-size: clamp(30px, 5vw, 48px);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+    }
+    .type-subname {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+    .match {
+      margin-top: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 999px;
+      padding: 10px 14px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      color: var(--accent-strong);
+      font-weight: 700;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .analysis-box h3, .score-box h3, .note-box h3 {
+      font-size: 16px;
+      margin-bottom: 12px;
+    }
+
+    .analysis-box p {
+      margin: 0;
+      color: #3a302a;
+      font-size: 15px;
+      line-height: 1.9;
+      white-space: pre-wrap;
+    }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .score-item {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      background: #fff;
+    }
+    .score-item .k {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .score-item .v {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--accent-strong);
+    }
+
+    .score-bar-wrap {
+      margin-top: 8px;
+      height: 8px;
+      background: #f0e8e0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .score-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #d4956a, #a85d32);
+      border-radius: inherit;
+      transition: width .4s ease;
+    }
+
+    .note-box p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .hidden-hint {
+      border: 2px dashed var(--accent);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 12px;
+      background: rgba(196, 122, 74, 0.06);
+    }
+    .hidden-hint p {
+      color: var(--accent-strong);
+      font-size: 14px;
+      line-height: 1.8;
+      font-weight: 600;
+    }
+
+    .result-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+
+    .footer-note {
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+      text-align: center;
+    }
+
+    @media (max-width: 860px) {
+      .result-top { grid-template-columns: 1fr; }
+      .track-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .shell { padding: 14px 12px 42px; }
+      .hero, .test-wrap, .result-wrap { padding: 16px; }
+      .hero h1 { font-size: 32px; }
+      .question-title { font-size: 15px; }
+      .score-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section id="intro" class="screen active">
+      <div class="hero card hero-minimal">
+        <div class="eyebrow">BBTI v3.0 · Bank Big Type Indicator</div>
+        <h1>被套牢人格测试</h1>
+        <div class="sub" style="margin-top: 16px;">
+          三条赛道完全独立 · 每赛道12题 · 7个专属人格 · 1个隐藏彩蛋<br>
+          仅供娱乐，禁止商业盈利
+        </div>
+        <div style="margin-top: 28px; display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 680px;">
+          <h3 style="font-size: 15px; color: var(--muted);">选择你的赛道</h3>
+          <div class="track-grid" id="trackGrid">
+            <div class="track-card" data-track="A">
+              <div class="track-letter">A</div>
+              <div class="track-name">支行业务岗</div>
+              <div class="track-desc">客户经理 / 理财经理 / 小微信贷经理 / 团队长 / 支行行长</div>
+            </div>
+            <div class="track-card" data-track="B">
+              <div class="track-letter">B</div>
+              <div class="track-name">部门岗</div>
+              <div class="track-desc">中台业务推动岗 / 产品经理 / 运营管理 / 合规风控 / 战略规划</div>
+            </div>
+            <div class="track-card" data-track="C">
+              <div class="track-letter">C</div>
+              <div class="track-name">研发技术岗</div>
+              <div class="track-desc">IT研发 / 数据分析 / 系统架构 / 运维 / 科技条线管理</div>
+            </div>
+          </div>
+        </div>
+        <div class="footer-note" style="margin-top: 32px;">
+          BBTI v3.0 · Bank Big Type Indicator · 被套牢人格测试 · 仅供娱乐，禁止商业盈利
+        </div>
+      </div>
+    </section>
+
+    <section id="test" class="screen">
+      <div class="test-wrap card">
+        <div class="topbar">
+          <div class="track-badge" id="trackBadge">赛道 A · 支行业务岗</div>
+          <div class="progress"><span id="progressBar"></span></div>
+          <div class="progress-text" id="progressText">0 / 12</div>
+        </div>
+
+        <div id="questionList" class="question-list"></div>
+
+        <div class="actions-bottom">
+          <div class="hint" id="testHint">全选完才会放行。世界已经够乱了，起码把题做完整。</div>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <button id="backIntroBtn" class="btn-secondary">返回首页</button>
+            <button id="submitBtn" class="btn-primary" disabled>提交并查看结果</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="result" class="screen">
+      <div class="result-wrap card">
+        <div class="result-layout">
+          <div class="result-top">
+            <div class="poster-box" id="posterBox">
+              <img id="posterImage" class="poster-image" alt="人格结果图" />
+              <div id="posterCaption" class="poster-caption"></div>
+            </div>
+
+            <div class="type-box">
+              <div class="type-kicker" id="resultModeKicker">你的主类型</div>
+              <div class="type-name" id="resultTypeName"></div>
+              <div class="match" id="matchBadge"></div>
+              <div class="type-subname" id="resultTypeSub"></div>
+            </div>
+          </div>
+
+          <div class="analysis-box">
+            <h3>人格解读</h3>
+            <p id="resultDesc"></p>
+          </div>
+
+          <div class="score-box">
+            <h3>得分概览</h3>
+            <div id="scoreGrid" class="score-grid"></div>
+          </div>
+
+          <div class="note-box">
+            <h3>扎心评语</h3>
+            <p id="resultZhaXin"></p>
+            <div id="hiddenHint" class="hidden-hint" style="display:none;"></div>
+          </div>
+
+          <div class="note-box">
+            <h3>友情提示</h3>
+            <p>本测试仅供娱乐，别拿它当诊断、面试、相亲、分手、招魂、算命或人生判决书。你可以笑，但别太当真。</p>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <button id="restartBtn" class="btn-secondary">重新测试</button>
+            <button id="toTopBtn" class="btn-primary">回到首页</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const TRACK_INFO = {
+      A: { name: '支行业务岗', desc: '客户经理 / 理财经理 / 小微信贷经理 / 团队长 / 支行行长' },
+      B: { name: '部门岗', desc: '中台业务推动岗 / 产品经理 / 运营管理 / 合规风控 / 战略规划' },
+      C: { name: '研发技术岗', desc: 'IT研发 / 数据分析 / 系统架构 / 运维 / 科技条线管理' }
+    };
+
+    const QUESTIONS = {
+      A: [
+        { id: 'A1', dim: 'KPI耐受度', text: '月末最后一天，你还差8万存款才能完成指标。距下班还有2小时，你：', options: [
+          { label: '打开通讯录从A到Z逐一打电话，还能冲一冲', score: 1 },
+          { label: '发了条朋友圈暗示，然后等着，反正尽力了', score: 2 },
+          { label: '关掉指标系统，今天就这样了。开始默默计算缺口影响多少绩效', score: 3 }
+        ]},
+        { id: 'A2', dim: '晨会表演值', text: '行长在晨会上说：「大家把今天的营销计划报一下，每人两分钟。」轮到你时，你：', options: [
+          { label: '已经准备好了，有名单有策略，两分钟讲得很扎实', score: 1 },
+          { label: '临时组织语言，说了几个客户名字，听起来像有计划', score: 2 },
+          { label: '你知道今天大概率还是打电话被挂断，但你还是报了一个听起来不错的数字', score: 3 }
+        ]},
+        { id: 'A3', dim: '话术厚脸皮度', text: '你需要向一个老客户推荐一款你自己觉得一般的理财产品。你：', options: [
+          { label: '找到几个真实优点，照实说，让客户自己判断', score: 1 },
+          { label: '推了，但留了余地，没有过分强调收益', score: 2 },
+          { label: '你已经不记得上一次说真心话是什么时候了。推就完了', score: 3 }
+        ]},
+        { id: 'A4', dim: '客诉免疫力', text: '一位客户在大堂大声投诉，说你态度差，但你全程都在微笑保持标准服务。你内心：', options: [
+          { label: '继续微笑，我做到了标准，问心无愧', score: 1 },
+          { label: '微笑但灵魂离场，嘴还在说「您说得对」', score: 2 },
+          { label: '内心已经写完了五千字回应稿，嘴上只说了一个「好」', score: 3 }
+        ]},
+        { id: 'A5', dim: '行长压力传导', text: '行长在群里@你：「你今天的存款进度怎么样？」此刻是下午两点。你的反应：', options: [
+          { label: '立刻回复，报进度，有数据有计划', score: 1 },
+          { label: '回复「在跟进中」，然后开始真的跟进', score: 2 },
+          { label: '看到消息的时候手抖了一下。你已经不想看这个群了', score: 3 }
+        ]},
+        { id: 'A6', dim: '客户关系消耗', text: '你有一个客户，每次来都聊一小时家常，从不直接谈业务，但偶尔会存一笔钱。你：', options: [
+          { label: '当作维护关系，聊就聊，这是正常客情工作', score: 1 },
+          { label: '聊，但你心里在默默估算他今年的总贡献值是否值得这些时间', score: 2 },
+          { label: '你接他电话时脸上的表情和心里的感受，已经不一样很久了', score: 3 }
+        ]},
+        { id: 'A7', dim: '团队背负感', text: '你带一个三人小组，其中一人本月指标垫底。你：', options: [
+          { label: '约他单独谈，看看哪里可以帮到他', score: 1 },
+          { label: '在组内用数字施压，给他一点紧迫感', score: 2 },
+          { label: '你知道这个锅迟早落到你头上，所以你已经开始想怎么向行长解释了', score: 3 }
+        ]},
+        { id: 'A8', dim: '职业通道感知', text: '你入行时的目标是「做个好客户经理」。现在，你对职业发展的判断是：', options: [
+          { label: '升团队长或行长，走管理路线，还有方向感', score: 1 },
+          { label: '稳住现在的位置就好，不想太多', score: 2 },
+          { label: '你已经不记得自己有没有职业目标这件事了', score: 3 }
+        ]},
+        { id: 'A9', dim: '末位焦虑感', text: '行里宣布对全员KPI排名末位淘汰，后30%将被优化。你得知这消息当天：', options: [
+          { label: '相信自己不会垫底，确认了评分标准，继续干', score: 1 },
+          { label: '心里有点慌，当晚打开招聘软件看了看', score: 2 },
+          { label: '第二天简历已经更新完毕，朋友圈屏蔽了所有领导', score: 3 }
+        ]},
+        { id: 'A10', dim: '离职幻想频率', text: '你的备忘录或文档里，有没有一个叫「离开银行之后」或「如果我辞职」的文件？', options: [
+          { label: '没有，我没认真想过这件事', score: 1 },
+          { label: '有，写了几行，然后就没动过', score: 2 },
+          { label: '有，已经是第十七版了，每次情绪崩掉就更新一次', score: 3 }
+        ]},
+        { id: 'A11', dim: '体面感维持', text: '非银行的朋友问你「做客户经理感觉怎么样」，你会说：', options: [
+          { label: '挺好的，挑战多，锻炼人，能接触到各种各样的人', score: 1 },
+          { label: '还行，就是压力有点大，但都是正常的', score: 2 },
+          { label: '「挺好的」——然后迅速换了话题', score: 3 }
+        ]},
+        { id: 'A12', dim: '内耗自消化', text: '你委屈了，憋屈了，但没有渠道发泄，也没有人问你，你会：', options: [
+          { label: '运动、找朋友发泄，主动处理情绪', score: 1 },
+          { label: '刷手机刷到凌晨，啥也没做，情绪好像淡了', score: 2 },
+          { label: '什么都没做，第二天继续上班。已经习惯了，这是常态', score: 3 }
+        ]}
+      ],
+      B: [
+        { id: 'B1', dim: '需求夹心感', text: '你的产品方案已经是第五版了。前台说太复杂，技术说排期三个月，合规说有风险，领导说方向要调整。你现在的状态：', options: [
+          { label: '继续改，问题总能解决，这是产品迭代的正常过程', score: 1 },
+          { label: '改了，但开始怀疑这个方案最终能不能落地', score: 2 },
+          { label: '你已经不在乎这个方案了。它是你的孩子，但你没有抚养权', score: 3 }
+        ]},
+        { id: 'B2', dim: 'PPT生存力', text: '你被要求在下周例会上做「业务创新汇报」PPT，要求有数据、有亮点、有落地方案。你：', options: [
+          { label: '认真准备，找数据，梳理思路，做得扎实', score: 1 },
+          { label: '把上季度的PPT翻出来，改改数字，换个标题', score: 2 },
+          { label: '你已经是PPT生产线上的熟练工，知道什么能过领导的眼，什么不用真的落地', score: 3 }
+        ]},
+        { id: 'B3', dim: '合规坚守度', text: '业务部门催你加快审批，说「这个项目已经等了两周，领导很关注」。但你觉得材料还有问题。你：', options: [
+          { label: '说清楚哪里有问题，要求补充，不轻易放行', score: 1 },
+          { label: '提出意见，但对方坚持就走流程，出了事有记录', score: 2 },
+          { label: '该走的流程走一下，实质审核能快就快——「领导关注」这四个字有魔力', score: 3 }
+        ]},
+        { id: 'B4', dim: '前台摩擦耐受', text: '前台客户经理反馈：「你们部门推的产品根本卖不动，客户不接受。」你：', options: [
+          { label: '约前台了解具体情况，看是产品问题还是话术问题', score: 1 },
+          { label: '做了个反馈表，收集了一圈意见，然后开始改方案', score: 2 },
+          { label: '你知道产品是好产品，但你也知道解释没有用，你只是又一次被当成出气筒', score: 3 }
+        ]},
+        { id: 'B5', dim: '跨部门协调消耗', text: '你推进一个跨部门项目，需要协调六个部门，其中两个部门一直不回复。你第几次发提醒时开始感到绝望？', options: [
+          { label: '第三次，这时候会直接找他们的领导', score: 1 },
+          { label: '第五次，然后开始自己想办法绕过去', score: 2 },
+          { label: '第二次。你早就知道这个项目的命运了', score: 3 }
+        ]},
+        { id: 'B6', dim: '汇报文化适应', text: '领导说「下周报告要加个亮点板块，最好有个可以对外讲的故事」。你：', options: [
+          { label: '找到一个真实案例，整理成故事，有数据有细节', score: 1 },
+          { label: '把上周一件普通的事包装了一下，加了几个数字，读起来像故事', score: 2 },
+          { label: '你已经是「亮点制造机」，什么都能讲成故事，不一定是真实发生的', score: 3 }
+        ]},
+        { id: 'B7', dim: '存在感焦虑', text: '年末绩效考核，你这一年参与了十几个项目，但没有一个项目的直接业绩归属到你身上。你：', options: [
+          { label: '整理贡献清单，找到关键节点上自己的价值', score: 1 },
+          { label: '有点郁闷，但理解部门岗的性质本来就是支撑和推动', score: 2 },
+          { label: '你做了很多事，但没有一件事让你觉得「这是我的成绩」', score: 3 }
+        ]},
+        { id: 'B8', dim: '政策执行漂移', text: '总行下发新政策，你负责分行落地。三个月后你发现实际执行和政策原文已经偏差很大。你：', options: [
+          { label: '复盘原因，推动重新对齐，出一个执行规范', score: 1 },
+          { label: '知道了，但不打算大动，现在这样好歹还在运行', score: 2 },
+          { label: '你早就知道政策落地必然变形。这是你入行第一年就学会的事', score: 3 }
+        ]},
+        { id: 'B9', dim: '末位焦虑感', text: '行里对部门岗实行KPI末位淘汰，后30%将被优化。你当天的状态：', options: [
+          { label: '相信自己不会垫底，确认了评分口径，继续干', score: 1 },
+          { label: '有点慌，当晚打开招聘软件看了看行情', score: 2 },
+          { label: '第二天简历已经更新好了，朋友圈屏蔽了所有领导', score: 3 }
+        ]},
+        { id: 'B10', dim: '离职幻想频率', text: '你的备忘录里，有没有一个叫「离开银行之后」或「如果我辞职」的文件？', options: [
+          { label: '没有，我没认真想过这件事', score: 1 },
+          { label: '有，写了几行，然后就没动过', score: 2 },
+          { label: '有，已经是第十七版了，每次情绪崩掉就更新一次', score: 3 }
+        ]},
+        { id: 'B11', dim: '价值感缺失', text: '有人问你「你们部门主要做什么」，你会：', options: [
+          { label: '清楚地解释，有使命感，说得有条理', score: 1 },
+          { label: '说了一段，感觉对方没太懂，你自己也有点说不清', score: 2 },
+          { label: '你自己有时候也不确定你们部门存在的核心价值是什么', score: 3 }
+        ]},
+        { id: 'B12', dim: '内耗自消化', text: '你委屈了，憋屈了，没有渠道，也没有人问你，你会：', options: [
+          { label: '运动、找朋友发泄，主动处理情绪', score: 1 },
+          { label: '刷手机刷到凌晨，啥也没做，情绪好像淡了', score: 2 },
+          { label: '什么都没做，第二天继续上班。已经习惯了，这是常态', score: 3 }
+        ]}
+      ],
+      C: [
+        { id: 'C1', dim: '需求变更耐受', text: '你已经按需求开发了80%，业务突然说「方向调了，前面的先放一放」。你：', options: [
+          { label: '确认影响范围，和业务对齐新方向，重新排期', score: 1 },
+          { label: '沉默五秒，然后说「好，发给我新的需求文档」', score: 2 },
+          { label: '你已经学会了不把心思放在「这段代码能不能用上」这件事上', score: 3 }
+        ]},
+        { id: 'C2', dim: '系统崩溃应激', text: '周五下午五点，核心系统报警，全行业务受影响。你的第一反应是：', options: [
+          { label: '立刻启动应急预案，拉群，定位问题，处理', score: 1 },
+          { label: '先看报警信息，判断严重程度，再决定要不要启动预案', score: 2 },
+          { label: '你的周末又没了。这不是第一次，也不会是最后一次', score: 3 }
+        ]},
+        { id: 'C3', dim: '甲方沟通消耗', text: '业务提了一个在技术上不可行的需求，你解释了两遍他还说「其他银行都能做」。你：', options: [
+          { label: '找例子，证明为什么我们做不了，让他理解技术约束', score: 1 },
+          { label: '不再解释了，把问题升级给他的领导处理', score: 2 },
+          { label: '你已经不想解释了。说做不了他不信，真的做不了你背锅', score: 3 }
+        ]},
+        { id: 'C4', dim: '排期压力', text: '业务要求「下周上线」，正常排期需要三周。你被叫去开会，领导说「能不能想想办法」。你：', options: [
+          { label: '说清楚三周的合理性，提出优先级裁剪方案', score: 1 },
+          { label: '妥协了，说试试看，然后连续加班十天', score: 2 },
+          { label: '你知道最后会加班，质量会下降，出了问题还是你的事', score: 3 }
+        ]},
+        { id: 'C5', dim: '技术债焦虑', text: '你维护的某个系统已经有五年技术债，每次需求都在上面打补丁，越来越难维护。你：', options: [
+          { label: '提了重构申请，在等排期', score: 1 },
+          { label: '提了几次都说没预算，现在继续打补丁', score: 2 },
+          { label: '你已经不提了。打补丁打到退休就完了', score: 3 }
+        ]},
+        { id: 'C6', dim: '节假日备班焦虑', text: '节假日前你收到了备班通知。你的反应是：', options: [
+          { label: '正常接受，备班是岗位职责，安排好就行', score: 1 },
+          { label: '有点郁闷，但理解，行里系统不能停', score: 2 },
+          { label: '你已经不再期待节假日，因为你不确定自己能不能休完', score: 3 }
+        ]},
+        { id: 'C7', dim: '沟通鸿沟疲惫', text: '你花了半小时向业务人员解释为什么这个功能需要两周而不是两天，对方最后说「我不懂技术，你想办法就好」。你：', options: [
+          { label: '接受了，重新估算，看能不能压缩', score: 1 },
+          { label: '感到疲惫，但这已经是常态了', score: 2 },
+          { label: '你已经不试图解释了。说了也没用，不如直接报个他们能接受的时间', score: 3 }
+        ]},
+        { id: 'C8', dim: '隐形贡献感', text: '系统稳定运行三个月，零故障，没有任何人提到你。你：', options: [
+          { label: '这就是我工作的意义，稳定就是最好的结果', score: 1 },
+          { label: '有点失落，但理解，没有故障就是没有存在感', score: 2 },
+          { label: '你的工作就是让人感觉不到你存在。感觉到了就是出事了', score: 3 }
+        ]},
+        { id: 'C9', dim: '末位焦虑感', text: '行里宣布科技条线也实行KPI末位淘汰，后30%将被优化。你当天：', options: [
+          { label: '相信自己不会垫底，确认了评分标准，继续干', score: 1 },
+          { label: '有点慌，当晚打开招聘软件看了看', score: 2 },
+          { label: '第二天简历已经更新好了，朋友圈屏蔽了所有领导', score: 3 }
+        ]},
+        { id: 'C10', dim: '离职幻想频率', text: '你的备忘录里，有没有一个叫「去大厂」或「如果我离开银行」的文件？', options: [
+          { label: '没有，我没认真想过这件事', score: 1 },
+          { label: '有，写了几行，然后就没动过', score: 2 },
+          { label: '有，已经是第十七版了，每次情绪崩掉就更新一次', score: 3 }
+        ]},
+        { id: 'C11', dim: '职业天花板感知', text: '你入行做技术开发，现在想往架构师或管理方向走。但你对银行里技术人的晋升通道判断是：', options: [
+          { label: '有路径，我在认真准备，机会还是有的', score: 1 },
+          { label: '有，但窗口窄，主要靠机遇，我在等', score: 2 },
+          { label: '你早就意识到银行不是技术人最好的归宿，但你还在这里', score: 3 }
+        ]},
+        { id: 'C12', dim: '内耗自消化', text: '你委屈了，憋屈了，没有渠道，也没有人问你，你会：', options: [
+          { label: '运动、找朋友发泄，主动处理情绪', score: 1 },
+          { label: '刷手机刷到凌晨，啥也没做，情绪好像淡了', score: 2 },
+          { label: '什么都没做，第二天继续上班。已经习惯了，这是常态', score: 3 }
+        ]}
+      ]
+    };
+
+    const PERSONALITIES = {
+      A: [
+        {
+          code: 'KPI-DEAD',
+          name: '指标殉道者',
+          track: 'A',
+          quote: '你不是在工作，你是在用生命续命。',
+          image: '指标殉道者.jpg',
+          desc: '月末最后一天，你拥有全支行最强的意志和最干的嗓子。通讯录里每个人都是潜在客户，包括你妈的闺蜜、你初中班主任、那个三年没联系的老同学。你不是没有业绩，你只是把完成指标当成了活下去的全部理由。\n\n完成的那一刻你感觉到了什么？解脱？还是下个月的指标已经压过来了。',
+          zhaxin: '你以为你在拼命，其实你只是在帮银行消耗你自己。',
+          trigger: (scores, total) => (scores[0] + scores[1] + scores[8] >= 8) && total >= 26
+        },
+        {
+          code: 'WORD-BOT',
+          name: '话术永动机',
+          track: 'A',
+          quote: '我不知道什么时候说的是真心话，但我一直在说话。',
+          image: '话术永动机.jpg',
+          desc: '任何场景都能自动启动营销模式，连回家吃饭都在向爸妈推产品。你不是在说谎，你只是练到了连自己都说服的地步。你最怕的不是客户拒绝，是某一天你突然发现——你说的每一句话，都是话术。\n\n你问我现在说的是不是真心话？我也不确定了。',
+          zhaxin: '职业化的最高境界，是把表演变成本能——但你忘了表演之外还有一个真实的你。',
+          trigger: (scores, total) => scores[2] === 3 && scores[10] === 3 && total >= 22 && total <= 30
+        },
+        {
+          code: 'SMILE-OFF',
+          name: '微笑面具人',
+          track: 'A',
+          quote: '八小时微笑，零秒真实。下班后脸部肌肉需要二十分钟恢复。',
+          image: '微笑面具人.jpg',
+          desc: '你的服务评分长期满分，投诉率全支行最低。但你已经不记得上一次真心笑是什么时候了。在家从不微笑，不是不开心，是笑肌下班了。你活成了一块精准运转的服务机器，代价是你把真实情绪的接口全部关掉了。\n\n有客户说你「很亲切」。你对着镜子练这个表情用了多少年？',
+          zhaxin: '你是最好的员工，但你也是最孤独的那个人。',
+          trigger: (scores, total) => scores[3] === 3 && scores[11] === 3 && total >= 20 && total <= 30
+        },
+        {
+          code: 'Q-END',
+          name: '季末战神',
+          track: 'A',
+          quote: '别在平时找我，季末见。我在那个时候才活着。',
+          image: '季末战神.jpg',
+          desc: '工作日前二十天，你处于电量5%的省电模式。月末最后五天，你会突然变成另一个人：连续通宵、批量拜访、把三个月没联系的客户全部重新激活，超额完成指标，然后继续咸鱼。\n\n领导每个季末都会对你刮目相看。然后忘记你普通的平时。你们达成了一种不言而喻的默契。',
+          zhaxin: '你不是没有能力，你只是在把自己的生命力，按季度打包出售。',
+          trigger: (scores, total) => scores[0] === 3 && scores[1] === 1 && scores[8] === 1
+        },
+        {
+          code: 'BOSS-ECHO',
+          name: '领导翻译机',
+          track: 'A',
+          quote: '行长说东我说东，行长说西我也能说成西。',
+          image: '领导翻译机.jpg',
+          desc: '你是行长和团队之间的传声筒，承上启下，两边都要哄。行长的每一个指令，你要翻译成团队能执行的任务；团队的每一声抱怨，你要翻译成行长能接受的反馈。你夹在中间，两边都觉得你是自己人。\n\n只有你知道你是那个最累的人，而且没有人会专门来感谢你。',
+          zhaxin: '你以为你在管理，其实你在用自己做缓冲垫。每天都在承压，没有人替你减压。',
+          trigger: (scores, total) => scores[4] === 3 && (scores[6] === 2 || scores[6] === 3) && total >= 20 && total <= 28
+        },
+        {
+          code: 'REL-DRAIN',
+          name: '人情消耗者',
+          track: 'A',
+          quote: '陪了一小时客户聊家常，回头发现今天什么业绩都没有。',
+          image: '人情消耗者.jpg',
+          desc: '你维护着全支行最长的客户关系网，每个客户的家庭情况你都了解，每个生日你都记着。但在KPI面前，客情变成了一种消耗——你花了大量情感在人际关系上，换回来的却是零散的、随机的、无法预测的业绩。\n\n你是最有人情味的客户经理，但你花在「维护感情」上的精力，从来不计入任何指标。',
+          zhaxin: '你把真心给了客户，但银行只收存款。',
+          trigger: (scores, total) => scores[5] === 3 && scores[7] === 3
+        },
+        {
+          code: 'GOLD-WIDOW-A',
+          name: '金饭碗遗孀',
+          track: 'A',
+          quote: '那个金饭碗还在，只是里面的饭越来越少，但我还是捧着。',
+          image: '金饭碗遗孀(A) .jpg',
+          desc: '还记得进银行时亲戚们的羡慕眼神，那种「你真有出息」的光。现在每次回家还要表演「工作很好」，维护着一个正在悄悄掉色的人设。不是骗他们，是不忍心让那个曾经骄傲的自己消失。\n\n你上一次真的觉得这份工作值得是什么时候来着？',
+          zhaxin: '你花了多少精力维护「金饭碗」的故事，就有多少精力没有用来想清楚自己真正想要什么。',
+          trigger: (scores, total) => scores[10] === 3 && (scores[9] === 2 || scores[9] === 3) && (scores[7] === 2 || scores[7] === 3)
+        }
+      ],
+      B: [
+        {
+          code: 'PM-ALONE',
+          name: '产品孤儿',
+          track: 'B',
+          quote: '它是我设计的，但它活成什么样，我不知道了。',
+          image: '产品孤儿.jpg',
+          desc: '你设计了一个很好的方案，前台不推，技术说做不了，监管说要报备，领导说方向要调整。产品是你生的，但它的命运从来不在你手里。你是亲生父母，却没有抚养权。每一次迭代都让它离你的初心更远一步。\n\n有一天你打开那个产品，发现它已经和你当初设计的样子几乎没有关系了。',
+          zhaxin: '你花了最多心思在一件最不由你控制的事情上。这就是产品经理在银行的命。',
+          trigger: (scores, total) => scores[0] === 3 && scores[6] === 3 && total >= 24
+        },
+        {
+          code: 'SLIDE-MAGE',
+          name: 'PPT魔法师',
+          track: 'B',
+          quote: '什么叫落地？能过领导那一关就叫落地。',
+          image: 'PPT魔法师.jpg',
+          desc: '你是部门里做PPT最快的人，也是最懂「领导审美」的人。你知道什么要放大、什么要弱化、什么数据好看、什么逻辑能过关。你的PPT经常被领导表扬，然后进了归档文件夹，再也没人看过。\n\n有时候你自己也不确定：你是在做业务，还是在做关于业务的演示文稿。',
+          zhaxin: '你用来做PPT的时间，已经比你用来做真正业务的时间多了。',
+          trigger: (scores, total) => scores[1] === 3 && scores[5] === 3 && total >= 20 && total <= 30
+        },
+        {
+          code: 'COMP-FILL',
+          name: '合规夹心饼',
+          track: 'B',
+          quote: '我不是在卡你，我是在保护大家。但大家都以为我是障碍。',
+          image: '合规夹心饼.jpg',
+          desc: '业务说你太严，审计说你不够严，领导说要灵活，监管说要合规。你夹在所有人中间，拦下了一百个风险没人知道，有一个没拦住所有人找你。你是这家银行最不受欢迎、却最不可或缺的人。\n\n说了这么多次「不」，你开始怀疑自己说的那些「可以」了。',
+          zhaxin: '你的价值在于阻止了什么，但没有人能看见一件没有发生的事情。',
+          trigger: (scores, total) => scores[2] === 3 && (scores[3] === 2 || scores[3] === 3)
+        },
+        {
+          code: 'COORD-GHOST',
+          name: '跨部门使者',
+          track: 'B',
+          quote: '六个部门，我发了五轮提醒，有两个到现在没回复。',
+          image: '跨部门使者.jpg',
+          desc: '你的工作核心是「协调」，但没有人给你授权，只给你目标。你每天都在发消息、打电话、找接口人，在没有资源的情况下推动有资源的人干事。你是项目的发动机，但你没有油门，只有方向盘。\n\n你推动了半家银行的运转，但年终考核上看不到你推过的痕迹。',
+          zhaxin: '没有人会在项目总结里写「多亏了XX的协调」——但如果你不协调，什么都进行不下去。',
+          trigger: (scores, total) => scores[4] === 3 && (scores[7] === 2 || scores[7] === 3)
+        },
+        {
+          code: 'SPIN-WORKER',
+          name: '亮点生产线',
+          track: 'B',
+          quote: '给我两分钟，我现在给你编一个亮点。',
+          image: '亮点生产线.jpg',
+          desc: '你深刻理解银行机构的汇报逻辑：真实发生什么不重要，重要的是能讲成什么。你是部门的故事官、数字包装师、向上管理专家。你不是不努力，你只是把努力用在了「让工作看起来很努力」这件事上。\n\n这两件事本来应该是同一件事。但在银行里，它们越来越不一样了。',
+          zhaxin: '你的工作越来越像是在为汇报而工作，而不是为业务而工作。',
+          trigger: (scores, total) => scores[5] === 3 && (scores[1] === 2 || scores[1] === 3) && (scores[10] === 2 || scores[10] === 3)
+        },
+        {
+          code: 'VALUE-GHOST',
+          name: '存在感幽灵',
+          track: 'B',
+          quote: '这一年我参与了十几个项目，但没有一件事让我觉得——这是我做的。',
+          image: '存在感幽灵.jpg',
+          desc: '你做了很多，但很难说清楚你做了什么。你的名字出现在所有的会议纪要里，但不出现在任何项目的成果展示上。你是基础设施——稳定，必要，但不显眼。直到你不在，大家才会感觉到少了什么。\n\n你不是没有价值，你只是价值从来没有被看见过。',
+          zhaxin: '一个部门岗员工的最高境界：所有人都依赖你，但没有人知道他们在依赖你。',
+          trigger: (scores, total) => scores[6] === 3 && scores[10] === 3
+        },
+        {
+          code: 'GOLD-WIDOW-B',
+          name: '金饭碗遗孀',
+          track: 'B',
+          quote: '那个金饭碗还在，只是里面的饭越来越少，但我还是捧着。',
+          image: '金饭碗遗孀(B).jpg',
+          desc: '还记得进银行时亲戚们的羡慕眼神，那种「你真有出息」的光。现在每次回家还要表演「工作很好」，维护着一个正在悄悄掉色的人设。你不是骗他们，你只是不忍心让那个曾经骄傲的自己消失。\n\n你上一次真的觉得这份工作值得，是什么时候来着？',
+          zhaxin: '你花了多少精力维护「金饭碗」的故事，就有多少精力没有用来想清楚自己真正想要什么。',
+          trigger: (scores, total) => scores[10] === 3 && (scores[9] === 2 || scores[9] === 3) && (scores[8] === 2 || scores[8] === 3)
+        }
+      ],
+      C: [
+        {
+          code: 'SYS-WATCH',
+          name: '无语守夜人',
+          track: 'C',
+          quote: '我的工作就是让你们感觉不到我存在。一旦感觉到了，就出事了。',
+          image: '无语守夜人.jpg',
+          desc: '系统稳定时没有人想起你，一崩所有人找你。节假日不是休假，是「备班」的另一种说法。你是银行数字化运行的地基，一块永远压在最底层、永远不被看见的基石。\n\n没有一个KPI指标能够衡量你守护了多少次没有发生的故障。也没有人会感谢你阻止了一件他们不知道差点发生的事。',
+          zhaxin: '你守护着全行每天的正常运转，但稳定从来不是一个显眼的成绩。',
+          trigger: (scores, total) => scores[1] === 3 && scores[5] === 3 && total >= 22
+        },
+        {
+          code: 'REQ-BIN',
+          name: '需求垃圾桶',
+          track: 'C',
+          quote: '所有部门的需求都往我这儿扔，优先级全是紧急，但资源永远只有一个我。',
+          image: '需求垃圾桶.jpg',
+          desc: '你不是在开发需求，你是在管理所有人对你的期望值。每个需求来的时候都是「这个很重要，领导关注」，但在你的排期表里，第十二个「紧急」和第一个「紧急」的本质是一样的：等。\n\n你说紧急，他也说紧急，大家都紧急，那就按谁声音大的来排吧。',
+          zhaxin: '你的工作，是在资源不够的情况下，让所有人都感觉到自己的需求被认真对待了。',
+          trigger: (scores, total) => scores[0] === 3 && (scores[3] === 2 || scores[3] === 3) && total >= 22
+        },
+        {
+          code: 'DEBT-KEEPER',
+          name: '技术债收藏家',
+          track: 'C',
+          quote: '重构申请提了三次，都说没有排期。我继续打补丁吧。',
+          image: '技术债收藏家.jpg',
+          desc: '你维护的系统像一座五年没翻新的老楼，每次新功能都是在原有裂缝上再钉一块板子。你知道这样迟早会崩，你也知道申请重构不会有结果，你只能继续这样。\n\n这不是你的选择，是你的宿命。前人挖坑，你来填；你挖的坑，留给后人。',
+          zhaxin: '你不是在开发，你在用技术能力为一个越来越脆弱的系统续命。',
+          trigger: (scores, total) => scores[4] === 3 && (scores[0] === 2 || scores[0] === 3)
+        },
+        {
+          code: 'BIZ-TRANS',
+          name: '甲方翻译官',
+          track: 'C',
+          quote: '他说「我不懂技术，你想办法就好」——这句话我今年听了二十七遍。',
+          image: '甲方翻译官.jpg',
+          desc: '你的核心工作是把「我想要一个很厉害的功能」翻译成可执行的技术语言，然后把「这个做不了」翻译成业务能接受的说法。你是两边的唯一缓冲层，两边都不完全理解你，但两边都需要你。\n\n你花了大量精力在沟通上，但你的绩效只看代码产出。',
+          zhaxin: '你在技术和业务之间做了无数次翻译，但两边永远不会真正理解对方。你只能继续翻。',
+          trigger: (scores, total) => scores[2] === 3 && scores[6] === 3
+        },
+        {
+          code: 'INFRA-GHOST',
+          name: '隐形基础设施',
+          track: 'C',
+          quote: '稳定运行了三个月，没有人提到我。这就是我工作好的证明。',
+          image: '隐形基础设施.jpg',
+          desc: '你做的事情越好，就越没有人注意到你。数据管道不堵了，没人说好；网络不断了，没人感谢。你是银行的基础设施——必要，稳定，但从不显眼。直到你消失，才有人想起来。\n\n你用隐形换来了整个系统的稳定，但你也把自己换进了一个从不被看见的位置。',
+          zhaxin: '你不是没有贡献，你的贡献只有在出事的时候才会被记住——以反向的方式。',
+          trigger: (scores, total) => scores[7] === 3 && (scores[10] === 2 || scores[10] === 3)
+        },
+        {
+          code: 'LEGACY-HERO',
+          name: '代码还债侠',
+          track: 'C',
+          quote: '前人挖坑，我来填；我挖的坑，留给后人。薪火相传。',
+          image: '代码还债侠.jpg',
+          desc: '你接手了别人留下的遗产代码，你在上面加了自己的逻辑，你知道你离开后会有另一个人接手你现在的困境。这是银行IT人的传承——不是技术的传承，是痛苦的传承。\n\n你看到的那些「临时方案」，都是当年某个人的「最终方案」。你现在的「临时方案」，是下一个人的噩梦。',
+          zhaxin: '你不是开发，你是考古学家兼爆破专家，在一个越来越危险的遗址上继续施工。',
+          trigger: (scores, total) => scores[4] === 3 && (scores[1] === 2 || scores[1] === 3) && total >= 24
+        },
+        {
+          code: 'GOLD-WIDOW-C',
+          name: '金饭碗遗孀',
+          track: 'C',
+          quote: '当初进银行是因为「稳定」，现在的稳定是：稳定地感觉不对劲。',
+          image: '金饭碗遗孀(C).jpg',
+          desc: '你是技术人，当年有大厂的机会，你选了银行，因为稳定、因为体面、因为父母满意。现在你看着朋友们在大厂拿年终奖，你在等年终绩效考核结果，刷着「银行IT跳大厂经验贴」。\n\n你没有后悔，你只是越来越不确定当年的那个选择是对的。',
+          zhaxin: '你来银行是为了安全感，但你最不安全的感觉，恰恰来自于你现在的处境。',
+          trigger: (scores, total) => scores[10] === 3 && (scores[9] === 2 || scores[9] === 3) && (scores[8] === 2 || scores[8] === 3)
+        }
+      ]
+    };
+
+    const HIDDEN_PERSONALITY = {
+      code: 'QUIT-SOON',
+      name: '自由预备役',
+      track: '隐藏彩蛋',
+      quote: '我不是找不到方向，我只是还没按下那个发送键。今天不是，但快了。',
+      image: '自由预备役.jpg',
+      desc: '你不是在上班，你是在给辞职凑证据。每一天都是新的素材，每一个会议都是新的理由，每一次考核都是新的确认。你比任何人都清楚，那一天会来的。\n\n你的备忘录里有计划，你的银行卡里有存款，你的简历随时可以更新。你不是没准备好，你只是在等一个合适的理由——或者等一件事终于让你不再需要理由。\n\n每一次你说「再等等」，其实你都知道这次等的是什么。',
+      zhaxin: '你早就在心里辞过很多次了。每一次都是真心的。但你还在。——这才是最扎心的那句话。'
+    };
+
+    const SCORE_LEVELS = [
+      { min: 12, max: 18, label: '佛系运转中', desc: '你要么刚入行，要么已经完全麻木——这两种结局的面部表情是一样的。' },
+      { min: 19, max: 24, label: '高压运转中', desc: '你的身体在银行，灵魂每天下午三点就已经到家了。' },
+      { min: 25, max: 30, label: '临界边缘人', desc: '你不是在上班，你是在积累辞职的素材，每天都有新进展。' },
+      { min: 31, max: 36, label: '裸辞预备役候选', desc: '请确认你在12题里选了几次C。超过8次，你解锁了隐藏人格。' }
+    ];
+
+    const app = {
+      track: null,
+      answers: {}
+    };
+
+    const screens = {
+      intro: document.getElementById('intro'),
+      test: document.getElementById('test'),
+      result: document.getElementById('result')
+    };
+
+    const questionList = document.getElementById('questionList');
+    const progressBar = document.getElementById('progressBar');
+    const progressText = document.getElementById('progressText');
+    const submitBtn = document.getElementById('submitBtn');
+    const testHint = document.getElementById('testHint');
+    const trackBadge = document.getElementById('trackBadge');
+
+    function showScreen(name) {
+      Object.entries(screens).forEach(([key, el]) => {
+        el.classList.toggle('active', key === name);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function getQuestions() {
+      return QUESTIONS[app.track] || [];
+    }
+
+    function renderQuestions() {
+      const questions = getQuestions();
+      questionList.innerHTML = '';
+      questions.forEach((q, index) => {
+        const card = document.createElement('article');
+        card.className = 'question';
+        card.innerHTML = `
+          <div class="question-meta">
+            <div class="badge">第 ${index + 1} 题</div>
+            <div>${q.dim}</div>
+          </div>
+          <div class="question-title">${q.text}</div>
+          <div class="options">
+            ${q.options.map((opt, i) => {
+              const code = ['A', 'B', 'C'][i];
+              const checked = app.answers[q.id] === opt.score ? 'checked' : '';
+              const scoreLabel = opt.score === 1 ? '低压' : opt.score === 2 ? '拉扯中' : '已麻木';
+              return `
+                <label class="option">
+                  <input type="radio" name="${q.id}" value="${opt.score}" ${checked} />
+                  <div class="option-code">${code}</div>
+                  <div class="option-label">${opt.label}</div>
+                  <div class="option-score">${scoreLabel}</div>
+                </label>
+              `;
+            }).join('')}
+          </div>
+        `;
+        questionList.appendChild(card);
+      });
+
+      questionList.querySelectorAll('input[type="radio"]').forEach(input => {
+        input.addEventListener('change', (e) => {
+          const { name, value } = e.target;
+          app.answers[name] = Number(value);
+          updateProgress();
+        });
+      });
+
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const questions = getQuestions();
+      const total = questions.length;
+      const done = questions.filter(q => app.answers[q.id] !== undefined).length;
+      const percent = total ? (done / total) * 100 : 0;
+      progressBar.style.width = `${percent}%`;
+      progressText.textContent = `${done} / ${total}`;
+      const complete = done === total && total > 0;
+      submitBtn.disabled = !complete;
+      testHint.textContent = complete
+        ? '都做完了。现在可以把你的电子魂魄交给结果页审判。'
+        : '全选完才会放行。世界已经够乱了，起码把题做完整。';
+    }
+
+    function computeScores() {
+      const questions = getQuestions();
+      const scores = questions.map(q => app.answers[q.id] || 0);
+      const total = scores.reduce((a, b) => a + b, 0);
+      const cCount = scores.filter(s => s === 3).length;
+      return { scores, total, cCount };
+    }
+
+    function matchPersonality(scores, total, cCount) {
+      if (cCount >= 8) {
+        return {
+          ...HIDDEN_PERSONALITY,
+          isHidden: true,
+          modeKicker: '隐藏人格已激活',
+          badge: '稀有人格解锁！全测试约4%的银行人能触发此人格',
+          sub: '系统检测到您的答题模式高度一致……'
+        };
+      }
+
+      const personalities = PERSONALITIES[app.track] || [];
+      for (const p of personalities) {
+        if (p.trigger(scores, total)) {
+          return {
+            ...p,
+            isHidden: false,
+            modeKicker: '你的主类型',
+            badge: `赛道 ${app.track} · ${TRACK_INFO[app.track].name}`,
+            sub: `总分 ${total} / 36 · ${getScoreLevel(total).label}`
+          };
+        }
+      }
+
+      const fallback = getFallbackPersonality(total);
+      return {
+        ...fallback,
+        isHidden: false,
+        modeKicker: '总分兜底匹配',
+        badge: `赛道 ${app.track} · ${TRACK_INFO[app.track].name}`,
+        sub: `总分 ${total} / 36 · ${getScoreLevel(total).label}`
+      };
+    }
+
+    function getScoreLevel(total) {
+      return SCORE_LEVELS.find(l => total >= l.min && total <= l.max) || SCORE_LEVELS[0];
+    }
+
+    function getFallbackPersonality(total) {
+      const personalities = PERSONALITIES[app.track] || [];
+      if (total >= 31) {
+        return personalities.find(p => p.code === (app.track === 'A' ? 'KPI-DEAD' : app.track === 'B' ? 'PM-ALONE' : 'LEGACY-HERO')) || personalities[0];
+      }
+      if (total >= 25) {
+        return personalities.find(p => p.code === (app.track === 'A' ? 'BOSS-ECHO' : app.track === 'B' ? 'SLIDE-MAGE' : 'SYS-WATCH')) || personalities[0];
+      }
+      if (total >= 19) {
+        return personalities.find(p => p.code === (app.track === 'A' ? 'WORD-BOT' : app.track === 'B' ? 'COMP-FILL' : 'DEBT-KEEPER')) || personalities[0];
+      }
+      return personalities.find(p => p.code === (app.track === 'A' ? 'Q-END' : app.track === 'B' ? 'VALUE-GHOST' : 'INFRA-GHOST')) || personalities[0];
+    }
+
+    function renderResult() {
+      const { scores, total, cCount } = computeScores();
+      const result = matchPersonality(scores, total, cCount);
+
+      document.getElementById('resultModeKicker').textContent = result.modeKicker;
+      document.getElementById('resultTypeName').textContent = `${result.name}`;
+      document.getElementById('matchBadge').textContent = result.badge;
+      document.getElementById('resultTypeSub').textContent = result.sub;
+      document.getElementById('resultDesc').textContent = result.desc;
+      document.getElementById('posterCaption').textContent = `"${result.quote}"`;
+      document.getElementById('resultZhaXin').textContent = result.zhaxin;
+
+      const posterBox = document.getElementById('posterBox');
+      const posterImage = document.getElementById('posterImage');
+      const imageSrc = encodeURI(`./各人格头像/${result.image}`);
+      if (imageSrc) {
+        posterImage.src = imageSrc;
+        posterImage.alt = result.name;
+        posterBox.classList.remove('no-image');
+      } else {
+        posterImage.removeAttribute('src');
+        posterImage.alt = '';
+        posterBox.classList.add('no-image');
+      }
+
+      const hiddenHint = document.getElementById('hiddenHint');
+      if (result.isHidden) {
+        hiddenHint.style.display = 'block';
+        hiddenHint.innerHTML = `
+          <p>【系统提示：检测到您的答题模式高度一致……】</p>
+          <p>【稀有人格解锁！全测试约4%的银行人能触发此人格。】</p>
+          <p>【请把这个结果截图发给你的领导，并告诉他这只是娱乐测试。】</p>
+        `;
+      } else {
+        hiddenHint.style.display = 'none';
+      }
+
+      renderScoreGrid(scores, total, cCount);
+      showScreen('result');
+    }
+
+    function renderScoreGrid(scores, total, cCount) {
+      const questions = getQuestions();
+      const scoreLevel = getScoreLevel(total);
+      const aCount = scores.filter(s => s === 1).length;
+      const bCount = scores.filter(s => s === 2).length;
+
+      const grid = document.getElementById('scoreGrid');
+      grid.innerHTML = `
+        <div class="score-item">
+          <div class="k">总分</div>
+          <div class="v">${total} / 36</div>
+          <div class="score-bar-wrap"><div class="score-bar-fill" style="width: ${(total / 36) * 100}%"></div></div>
+        </div>
+        <div class="score-item">
+          <div class="k">压力等级</div>
+          <div class="v" style="font-size: 16px;">${scoreLevel.label}</div>
+          <div style="font-size: 12px; color: var(--muted); margin-top: 4px;">${scoreLevel.desc}</div>
+        </div>
+        <div class="score-item">
+          <div class="k">选A次数（低压）</div>
+          <div class="v">${aCount}</div>
+        </div>
+        <div class="score-item">
+          <div class="k">选B次数（拉扯中）</div>
+          <div class="v">${bCount}</div>
+        </div>
+        <div class="score-item">
+          <div class="k">选C次数（已麻木）</div>
+          <div class="v">${cCount}</div>
+        </div>
+        <div class="score-item">
+          <div class="k">隐藏人格触发</div>
+          <div class="v" style="font-size: 14px; color: ${cCount >= 8 ? 'var(--accent-strong)' : 'var(--muted)'};">${cCount >= 8 ? '已触发 ✓' : `未触发 (需8次C, 当前${cCount}次)`}</div>
+        </div>
+      `;
+    }
+
+    function startTest(track) {
+      app.track = track;
+      app.answers = {};
+      trackBadge.textContent = `赛道 ${track} · ${TRACK_INFO[track].name}`;
+      renderQuestions();
+      showScreen('test');
+    }
+
+    document.querySelectorAll('.track-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const track = card.dataset.track;
+        startTest(track);
+      });
+    });
+
+    document.getElementById('backIntroBtn').addEventListener('click', () => showScreen('intro'));
+    document.getElementById('submitBtn').addEventListener('click', renderResult);
+    document.getElementById('restartBtn').addEventListener('click', () => startTest(app.track));
+    document.getElementById('toTopBtn').addEventListener('click', () => showScreen('intro'));
+  </script>
+</body>
+</html>
